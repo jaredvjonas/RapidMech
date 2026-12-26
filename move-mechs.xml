@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <rapid>
     <dir id="btHome" path="/Program Files (x86)/Steam/steamapps/common/BATTLETECH"/>
-    <!-- RT source: github.com/BattletechModders/RogueTech commit 2b94f94a90ff39f7676fd3deaea9823ea4ab9a5a
-         (2026-10-11), extracted to Downloads/BattleTech/RogueTech-master. Re-fetch with
-         https://codeload.github.com/BattletechModders/RogueTech/zip/<commit>. Change the commit here when moving to a new RT. -->
-    <dir id="clanInvasion" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras/ClanInvasion3061"/>
-    <dir id="civilWar" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras/CivilWar3062-3067"/>
-    <dir id="jihad" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras/Jihad3068-3080"/>
-    <dir id="republic" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras/Republic3081-3130"/>
-    <dir id="darkAge" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras/DarkAge3131-"/>
+    <!-- RT source: github.com/BattletechModders/RogueTech commit 9f6d23773bba2754f2b94402961cc307982e0f7a
+         (2026-11-25), a sparse clone (Eras only, ~300 MB) in Downloads/BattleTech/RogueTech-git. Setup commands are in
+         rt-source.txt (they contain double dashes, which XML comments cannot). To move to a new RT: git fetch, check out
+         the new commit, and change it here and there. -->
+    <dir id="clanInvasion" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras/ClanInvasion3061"/>
+    <dir id="civilWar" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras/CivilWar3062-3067"/>
+    <dir id="jihad" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras/Jihad3068-3080"/>
+    <dir id="republic" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras/Republic3081-3130"/>
+    <dir id="darkAge" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras/DarkAge3131-"/>
     <!-- searchRoot: fallback for loadMechDef/loadChassisDef when a mech moved era/subfolder upstream (TKT-032); def filenames are unique across the Eras tree -->
-    <dir id="searchRoot" path="/Users/jared/Downloads/BattleTech/RogueTech-master/Eras"/>
+    <dir id="searchRoot" path="/Users/jared/Downloads/BattleTech/RogueTech-git/Eras"/>
     <dir id="irianTechHome" path="/Program Files (x86)/Steam/steamapps/common/BATTLETECH/mods/IrianTech"/>
     <dir id="target" path="/Program Files (x86)/Steam/steamapps/common/BATTLETECH/mods/IrianTech/battleMech"/>
+    <!-- fallbackRoot: RT dropped melee, DFA, turn radius, rarity and similar fields from its defs in 2026-11. DefFiller
+         restores them from the defs already deployed here, so do not empty this folder before a run. -->
+    <dir id="fallbackRoot" path="/Program Files (x86)/Steam/steamapps/common/BATTLETECH/mods/IrianTech/battleMech"/>
 
     <resource-list id="mechGear">
         <!-- BattleTech -->
@@ -619,6 +623,7 @@
         <remove-inventory item="Special_AddOn_CoolShot_Clan"/>
         <remove-inventory item="Special_AddOn_UAV"/>
         <remove-inventory item="BoltOn_Weapon_Rocket_Chaff"/>
+        <remove-inventory item="Gear_Pod_Chaff"/>
         <remove-inventory item="BoltOn_Weapon_RemoteSensor"/>
         <!-- TKT-114 2026-09-19: the bolt-on AMS pair is now IMPORTED (rogueTech/AMS) rather than
              stripped. Verified against the installed DLLs first: IsAMS / AMSHitChance / AMSDamage /
@@ -745,6 +750,7 @@
         <remove-inventory item="Gear_Pod_B"/>
         <remove-inventory item="Gear_ProtectivePadding"/>
         <remove-inventory item="Gear_Remote_Sensor_Dispenser"/>
+        <remove-inventory item="Gear_Remote_Sensor_Dispenser_XL"/>
         <remove-inventory item="Gear_Structure_Reinforced"/>
         <remove-inventory item="HandHeld_Weapon_Chainwhip"/>
         <remove-inventory item="HandHeld_Weapon_Jackhammer"/>
@@ -5096,7 +5102,7 @@
         <mech model="night_gyr_NTG-TT" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
 
         <!-- Pack Hunter (DarkAge) -->
-        <mech model="pack_hunter_PH-5" engineRating="210" engineType="XL" techBase="Clan"/>
+        <mech model="pack_hunter_PH-5" engineRating="270" engineType="XL" techBase="Clan"/>
 
         <!-- Quickdraw (DarkAge) -->
         <mech model="quickdraw_QKD-9G" engineRating="300" engineType="standard" apply="quickdraw"/>

@@ -1,5 +1,6 @@
 package org.irian.rapid;
 
+import com.google.gson.JsonObject;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Unmarshaller;
@@ -160,7 +161,7 @@ public class RapidFile {
             return null;
         }
         try (var stream = new FileInputStream(inputFile)) {
-            return ReaderWriter.readMech(stream);
+            return ReaderWriter.readMech(stream, loadCurrentDef("mech", fileName));
         } catch (IOException e) {
             System.out.printf("Error reading file: %s\n", inputFile);
         }
@@ -175,11 +176,26 @@ public class RapidFile {
             return null;
         }
         try (var stream = new FileInputStream(inputFile)) {
-            return ReaderWriter.readChassis(stream);
+            return ReaderWriter.readChassis(stream, loadCurrentDef("chassis", fileName));
         } catch (IOException e) {
             System.out.printf("Error reading file: %s\n", inputFile);
         }
         return null;
+    }
+
+    // The def currently deployed under ${fallbackRoot}, used to fill fields the source no longer carries (see DefFiller).
+    private JsonObject loadCurrentDef(String kind, String fileName) throws IOException {
+        if (!variables.containsKey("fallbackRoot")) {
+            return null;
+        }
+        File file = new File(buildPath("${fallbackRoot}/" + kind), fileName);
+        if (!file.exists()) {
+            System.out.printf("no current def for %s - standard values used for any field RT dropped\n", fileName);
+            return null;
+        }
+        try (var stream = new FileInputStream(file)) {
+            return ReaderWriter.readJson(stream);
+        }
     }
 
     // Resolve a def file: try the declared <copy> source dir first, then fall back to a

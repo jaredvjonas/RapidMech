@@ -1,0 +1,7 @@
+RogueTech source used by move-mechs.xml (Eras only, about 300 MB).
+Run in C:\Users\jared\Downloads\BattleTech:
+
+git clone --filter=blob:none --no-checkout -c core.longpaths=true -c core.autocrlf=false https://github.com/BattletechModders/RogueTech.git RogueTech-git
+cd RogueTech-git
+git sparse-checkout set --cone Eras
+git checkout 9f6d23773bba2754f2b94402961cc307982e0f7a
