@@ -112,19 +112,11 @@
              falls back to the default cockpit like its sibling Valiant variants. -->
         <remove-fixedEquipment item="Unique_Cockpit_Ceres_TSM"/>
 
-        <!-- TKT-142: RT source chassis that name a model no installed mod ships (no prefab, no
-             hardpointdatadef -> no model and no weapon mounts). Point them at installed stand-ins:
-             RT's own choices where it has one; broadside / ferdelance by size and build.
-             Vanilla models need the camel-case identifier; CAB models use the lowercase default. -->
-        <swap-prefab base="atlas3" with="atlas" identifier="chrPrfMech_atlasBase-001"/>
-        <swap-prefab base="broadside" with="atlas" identifier="chrPrfMech_atlasBase-001"/>
-        <swap-prefab base="daikyu" with="cataphract" identifier="chrPrfMech_cataphractBase-001"/>
-        <swap-prefab base="ferdelance" with="panther" identifier="chrPrfMech_pantherBase-001"/>
-        <swap-prefab base="ionclint" with="clint"/>
-        <swap-prefab base="marauderiic2" with="marauderiic"/>
-        <swap-prefab base="solitaire" with="hollander"/>
-        <!-- RT 2b94f94 renames / adds models that aren't installed either; keep the stand-ins
-             IrianTech already uses for these chassis -->
+        <!-- TKT-146: RT source chassis that name a model no installed mod ships (no prefab, no
+             hardpointdatadef -> no model and no weapon mounts). Point them at installed stand-ins.
+             Vanilla models need the camel-case identifier; CAB models use the lowercase default.
+             TKT-150, 153, 154: the caesar, daikyu, broadside, ferdelance, ionclint, marauderiic2, solitaire
+             and atlas3 rules were dropped once the installed CAB packs shipped those models. -->
         <swap-prefab base="atlasii" with="atlas" identifier="chrPrfMech_atlasBase-001"/>
         <swap-prefab base="mwolongbow" with="ionlongbow"/>
         <swap-prefab base="shdiic" with="shadowhawk" identifier="chrPrfMech_shadowhawkBase-001"/>
