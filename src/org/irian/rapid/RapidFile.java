@@ -422,6 +422,9 @@ public class RapidFile {
         else if (task instanceof SwapPrefab) {
             swapPrefab((SwapPrefab) task, mech.chasisDef);
         }
+        else if (task instanceof SetIcon) {
+            setIcon((SetIcon) task, mech);
+        }
         else if (task instanceof AddItem) {
             addItem((AddItem) task, mech.mechDef);
         }
@@ -648,6 +651,15 @@ public class RapidFile {
         def.HardpointDataDefID = "hardpointdatadef_" + task.with;
         def.PrefabIdentifier = task.identifier != null ? task.identifier : "chrprfmech_" + task.with + "base-001";
         System.out.printf("Swapped prefab %s -> %s for %s\n", task.base, task.with, def.Description.Id);
+    }
+
+    private void setIcon(SetIcon task, Mech mech) {
+        if (mech.chasisDef != null) {
+            mech.chasisDef.Description.Icon = task.icon;
+        }
+        if (mech.mechDef != null) {
+            mech.mechDef.Description.Icon = task.icon;
+        }
     }
 
     private void swapHardpoint(SwapHardpoint task, ChasisDef def) {

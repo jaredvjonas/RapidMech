@@ -5594,10 +5594,10 @@
         <mech model="fafnir_ii_FNR2-5-B"/>
         <mech model="fafnir_ii_FNR2-5-C"/>
         <!-- ferdelance -->
-        <mech model="ferdelance_FDL-1"/>
-        <mech model="ferdelance_FDL-2"/>
-        <mech model="ferdelance_FDL-3"/>
-        <mech model="ferdelance_FDL-4"/>
+        <mech model="ferdelance_FDL-1"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
+        <mech model="ferdelance_FDL-2"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
+        <mech model="ferdelance_FDL-3"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
+        <mech model="ferdelance_FDL-4"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
         <!-- fireball -->
         <mech model="fireball_ALM-10D"/>
         <mech model="fireball_ALM-7D">
