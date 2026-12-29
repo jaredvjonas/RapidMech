@@ -428,6 +428,12 @@ public class RapidFile {
         else if (task instanceof AddTag) {
             addTag((AddTag) task, mech.mechDef);
         }
+        else if (task instanceof TagByArmor) {
+            tagByArmor((TagByArmor) task, mech);
+        }
+        else if (task instanceof TagByRange) {
+            tagByRange((TagByRange) task, mech.mechDef);
+        }
         else if (task instanceof AddItem) {
             addItem((AddItem) task, mech.mechDef);
         }
@@ -660,6 +666,77 @@ public class RapidFile {
         if (def != null && !def.MechTags.items.contains(task.tag)) {
             def.MechTags.items.add(task.tag);
         }
+    }
+
+    private void tagByArmor(TagByArmor task, Mech mech) {
+        if (mech.mechDef == null || mech.chasisDef == null) {
+            return;
+        }
+        if (isExcepted(mech.mechDef, task.except)) {
+            return;
+        }
+        int max = 0;
+        for (var location : mech.chasisDef.Locations) {
+            max += Math.max(0, location.MaxArmor) + Math.max(0, location.MaxRearArmor); // -1 = no rear armor
+        }
+        if (max > 0 && mech.mechDef.armorValue() * 100.0 >= task.minPercent * max
+                && !mech.mechDef.MechTags.items.contains(task.tag)) {
+            mech.mechDef.MechTags.items.add(task.tag);
+        }
+    }
+
+    private static boolean isExcepted(MechDef def, String except) {
+        String model = def.Description.Id.replaceFirst("^mechdef_", "");
+        return except != null && List.of(except.trim().split("\\s+")).contains(model);
+    }
+
+    private void tagByRange(TagByRange task, MechDef def) {
+        if (def == null) {
+            return;
+        }
+        def.MechTags.items.removeIf(tag -> tag.startsWith("unit_range_"));
+        if (isExcepted(def, task.except)) {
+            return;
+        }
+        double weighted = 0;
+        double total = 0;
+        for (var item : def.inventory) {
+            if (!"Weapon".equals(item.ComponentDefType) || item.ComponentDefID.contains("AMS")) { // AMS shoots missiles, not mechs
+                continue;
+            }
+            WeaponStats weapon = weaponStats.computeIfAbsent(item.ComponentDefID, id -> readWeaponStats(id, getResourceScanner(task.apply)));
+            weighted += weapon.damage * weapon.maxRange;
+            total += weapon.damage;
+        }
+        if (total <= 0) {
+            return;
+        }
+        double range = weighted / total;
+        def.MechTags.items.add(range <= task.shortMax ? "unit_range_short"
+                : range <= task.mediumMax ? "unit_range_medium" : "unit_range_long");
+    }
+
+    /** damage = one full trigger pull */
+    private record WeaponStats(double damage, double maxRange) {}
+
+    private final Map<String, WeaponStats> weaponStats = new HashMap<>();
+
+    private static WeaponStats readWeaponStats(String id, ResourceScanner scanner) {
+        File file = scanner.scanDirectories(id + ".json");
+        if (file != null) {
+            try (var reader = new FileReader(file, java.nio.charset.StandardCharsets.UTF_8)) {
+                var json = new com.google.gson.Gson().fromJson(reader, com.google.gson.JsonObject.class);
+                return new WeaponStats(number(json, "Damage") * Math.max(1, number(json, "ShotsWhenFired")), number(json, "MaxRange"));
+            } catch (IOException | RuntimeException e) {
+                System.out.printf("WARNING: tag-by-range cannot read %s: %s\n", file, e.getMessage());
+            }
+        }
+        return new WeaponStats(0, 0);
+    }
+
+    private static double number(com.google.gson.JsonObject json, String name) {
+        var value = json.get(name);
+        return value == null || value.isJsonNull() ? 0 : value.getAsDouble();
     }
 
     private void setIcon(SetIcon task, Mech mech) {

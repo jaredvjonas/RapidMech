@@ -930,6 +930,11 @@
         <recalc-movement/>
         <recalc-cost apply="mechGear"/>
         <recalc-armor apply="mechGear"/>
+        <!-- TKT-165: the defense and assault lances ask for unit_armor_high, which RT does not set. Must stay last,
+             after recalc-armor has trimmed. The Berserkers are left out because the user finds them unbalanced (TKT-164). -->
+        <tag-by-armor tag="unit_armor_high" minPercent="80" except="berserker_BRZ-A3 berserker_BRZ-B3"/>
+        <!-- TKT-144: the assault, battle and support lances ask for unit_range_short, medium and long, which RT does not set. -->
+        <tag-by-range apply="mechGear" shortMax="480" mediumMax="630" except="berserker_BRZ-A3 berserker_BRZ-B3 warhawk_WHK-X"/>
     </task-list>
 
     <task-list id="artemis">
@@ -1292,6 +1297,7 @@
         <mech model="anvil_ANV-5M" engineRating="300" engineType="standard" endoSteel="true" apply="anvil-missiles"/>
         <mech model="anvil_ANV-6M" engineRating="300" engineType="standard" endoSteel="true" apply="anvil-missiles"/>
         <mech model="anvil_ANV-8M" engineRating="240" engineType="standard" endoSteel="true">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="is armed with an Arrow IV and an ER Large Laser." with="is armed with an ELRM-20 and an ER Large Laser."/>
         </mech>
@@ -1312,12 +1318,12 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy,Missile"/>
         </hardpoints>
 
-        <mech model="arctic_cheetah_ACH-A" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
-        <mech model="arctic_cheetah_ACH-B" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
-        <mech model="arctic_cheetah_ACH-C" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
-        <mech model="arctic_cheetah_ACH-D" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
-        <mech model="arctic_cheetah_ACH-Prime" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
-        <mech model="arctic_cheetah_ACH-X" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"/>
+        <mech model="arctic_cheetah_ACH-A" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_cheetah_ACH-B" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_cheetah_ACH-C" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_cheetah_ACH-D" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_cheetah_ACH-Prime" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_cheetah_ACH-X" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="arctic_cheetah"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="arctic_fox">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Energy,Missile"/>
@@ -1333,6 +1339,7 @@
         <mech model="arctic_fox_af1d" engineRating="180" engineType="XL" endoSteel="true" techBase="Clan" apply="arctic_fox"/>
 
         <mech model="arctic_wolf_ACW-2" engineRating="280" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
@@ -1524,6 +1531,7 @@
         </mech>
 
         <mech model="beowulf_BEO-12" engineRating="270" engineType="XL" endoSteel="false" ferroFibrous="true">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="a TAG target designator allows the 'Mech to designate targets for artillery attacks." with="a TAG target designator allows the 'Mech to designate targets for the rest of its lance."/>
         </mech>
@@ -1554,30 +1562,35 @@
         </mech>
 
         <mech model="black_lanner_BKL-C" engineRating="385" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <set-hardpoint location="RightArm" weaponMounts="Ballistic,Ballistic,Energy,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="RightTorso" weaponMounts="Ballistic,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftTorso" weaponMounts="Ballistic,Energy,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftArm" weaponMounts="Ballistic,Energy,Energy,Energy,Energy,Energy,Energy"/>
         </mech>
         <mech model="black_lanner_BKL-F2" engineRating="385" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <set-hardpoint location="RightArm" weaponMounts="Ballistic,Ballistic,Energy,Energy,AntiPersonnel"/>
             <set-hardpoint location="RightTorso" weaponMounts="Ballistic,Energy,Missile,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftTorso" weaponMounts="Ballistic,Energy,Missile,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftArm" weaponMounts="Ballistic,Energy,Energy,AntiPersonnel"/>
         </mech>
         <mech model="black_lanner_BKL-G2" engineRating="385" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <set-hardpoint location="RightArm" weaponMounts="Ballistic,Ballistic,Energy,Energy,AntiPersonnel"/>
             <set-hardpoint location="RightTorso" weaponMounts="Ballistic,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftTorso" weaponMounts="Ballistic,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftArm" weaponMounts="Ballistic,Energy,Energy,Energy,Energy"/>
         </mech>
         <mech model="black_lanner_BKL-H" engineRating="385" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <set-hardpoint location="RightArm" weaponMounts="Ballistic,Ballistic,Energy,Energy,AntiPersonnel"/>
             <set-hardpoint location="RightTorso" weaponMounts="Ballistic,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftTorso" weaponMounts="Ballistic,Energy,Missile,AntiPersonnel"/>
             <set-hardpoint location="LeftArm" weaponMounts="Ballistic,Energy,Energy,Energy,Energy"/>
         </mech>
         <mech model="black_lanner_BKL-S" engineRating="385" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="and artillery support vehicles - all depending on" with="and missile support vehicles - all depending on"/>
             <set-hardpoint location="RightArm" weaponMounts="Ballistic,Ballistic,Energy,Energy,AntiPersonnel"/>
@@ -1643,7 +1656,7 @@
         <mech model="bushwacker_BSW-S2c" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="true"/>
         <mech model="bushwacker_BSW-S2r" engineRating="275" engineType="XL" endoSteel="false" ferroFibrous="true"/>
         <mech model="bushwacker_BSW-X3" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="false"/>
-        <mech model="bushwacker_BSW-X4" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="false"/>
+        <mech model="bushwacker_BSW-X4" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="false"><add-tag tag="unit_speed_high"/></mech>
         <mech model="bushwacker_BSW-X5" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="false"/>
 
         <mech model="caesar_CES-3KH" engineRating="280" engineType="XL" techBase="Clan"/>
@@ -1655,7 +1668,7 @@
         <mech model="cataphract_CTF-1X" engineRating="300" engineType="standard"/>
         <mech model="cataphract_CTF-2X" engineRating="300" engineType="standard"/>
         <mech model="cataphract_CTF-3D" engineRating="280" engineType="XL"/>
-        <mech model="cataphract_CTF-3L" engineRating="280" engineType="XL"/>
+        <mech model="cataphract_CTF-3L" engineRating="280" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
         <mech model="cataphract_CTF-4X" engineRating="225" engineType="standard"/>
 
         <mech model="catapult_CPLT-A1" engineRating="260" engineType="standard">
@@ -1689,7 +1702,7 @@
         </mech>
         <mech model="centurion_CN9-D" engineRating="300" engineType="XL" endoSteel="true"/>
         <mech model="centurion_CN9-D3" engineRating="300" engineType="XL" endoSteel="true"/>
-        <mech model="centurion_CN9-D3D" engineRating="300" engineType="XL" endoSteel="true" ferroFibrous="true"/>
+        <mech model="centurion_CN9-D3D" engineRating="300" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="centurion_CN9-H" engineRating="200" engineType="standard"/>
         <mech model="centurion_CN10-B" engineRating="220" engineType="standard" endoSteel="true"/>
         <mech model="centurion_CN10-J" engineRating="220" engineType="standard" endoSteel="true"/>
@@ -1710,32 +1723,33 @@
         <mech model="chameleon_TRC-4B" engineRating="300" engineType="standard" apply="chameleon"/>
         <mech model="chameleon_TRC-4C" engineRating="300" engineType="standard" techBase="Clan" apply="chameleon"/>
 
-        <mech model="charger_CGR_C" engineRating="400" engineType="XL" ferroFibrous="true"/>
-        <mech model="charger_CGR-1A1" engineRating="400" engineType="standard"/>
-        <mech model="charger_CGR-1A1R" engineRating="400" engineType="standard"/>
+        <mech model="charger_CGR_C" engineRating="400" engineType="XL" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="charger_CGR-1A1" engineRating="400" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="charger_CGR-1A1R" engineRating="400" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="charger_CGR-1A2" engineRating="320" engineType="standard"/>
         <mech model="charger_CGR-1A5" engineRating="320" engineType="standard"/>
         <mech model="charger_CGR-1A9" engineRating="320" engineType="standard"/>
-        <mech model="charger_CGR-1L" engineRating="400" engineType="standard"/>
+        <mech model="charger_CGR-1L" engineRating="400" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="charger_CGR-1P5" engineRating="320" engineType="standard"/>
-        <mech model="charger_CGR-3K" engineRating="400" engineType="XL" ferroFibrous="true"/>
-        <mech model="charger_CGR-9ZJ" engineRating="400" engineType="XL" endoSteel="true"/>
+        <mech model="charger_CGR-3K" engineRating="400" engineType="XL" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="charger_CGR-9ZJ" engineRating="400" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="charger_CGR-SB" engineRating="240" engineType="standard"/>
 
-        <mech model="cicada_CDA-2A" engineRating="320" engineType="standard"/>
-        <mech model="cicada_CDA-2B" engineRating="320" engineType="standard"/>
-        <mech model="cicada_CDA-2G" engineRating="320" engineType="standard" endoSteel="true" ferroFibrous="true"/>
+        <mech model="cicada_CDA-2A" engineRating="320" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-2B" engineRating="320" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-2G" engineRating="320" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="cicada_CDA-2P" engineRating="280" engineType="standard">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Missile"/>
             <add-hardpoint location="RightTorso" weaponMounts="Missile"/>
         </mech>
-        <mech model="cicada_CDA-3C" engineRating="280" engineType="standard"/>
-        <mech model="cicada_CDA-3D" engineRating="280" engineType="standard"/>
-        <mech model="cicada_CDA-3E" engineRating="280" engineType="XL"/>
-        <mech model="cicada_CDA-3F" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="cicada_CDA-3G" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="cicada_CDA-3K" engineRating="280" engineType="XL"/>
-        <mech model="cicada_CDA-3M" engineRating="320" engineType="XL"/>
+        <mech model="cicada_CDA-3C" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3D" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3E" engineRating="280" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3F" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3G" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3K" engineRating="280" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="cicada_CDA-3M" engineRating="320" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="clint">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Energy"/>
@@ -1861,9 +1875,9 @@
 
         <mech model="daedalus_DAD-3C" engineRating="270" engineType="XL" endoSteel="true"/>
 
-        <mech model="dart_DRT-3S" engineRating="225" engineType="standard"/>
-        <mech model="dart_DRT-4S" engineRating="225" engineType="standard"/>
-        <mech model="dart_DRT-6S" engineRating="225" engineType="standard" ferroFibrous="true"/>
+        <mech model="dart_DRT-3S" engineRating="225" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="dart_DRT-4S" engineRating="225" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="dart_DRT-6S" engineRating="225" engineType="standard" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="dervish_DV-1S" engineRating="265" engineType="standard">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -2041,13 +2055,13 @@
         <mech model="executioner_EXE-TC" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
 
         <mech model="exterminator_EXT-4A" engineRating="325" engineType="standard"/>
-        <mech model="exterminator_EXT-4C" engineRating="390" engineType="XL"/>
-        <mech model="exterminator_EXT-4D" engineRating="390" engineType="XL"/>
-        <mech model="exterminator_EXT-4Db" engineRating="390" engineType="XL" endoSteel="true"/>
-        <mech model="exterminator_EXT-4Db-EC" engineRating="390" engineType="XL" endoSteel="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
-        <mech model="exterminator_EXT-5E" engineRating="390" engineType="XL" endoSteel="true"/>
+        <mech model="exterminator_EXT-4C" engineRating="390" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="exterminator_EXT-4D" engineRating="390" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="exterminator_EXT-4Db" engineRating="390" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="exterminator_EXT-4Db-EC" engineRating="390" engineType="XL" endoSteel="true" techBase="Clan"><add-tag tag="unit_clan"/><add-tag tag="unit_speed_high"/></mech>
+        <mech model="exterminator_EXT-5E" engineRating="390" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
-        <mech model="exterminator_iic_EXT-IIC" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
+        <mech model="exterminator_iic_EXT-IIC" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Fafnir - moved to CivilWar era -->
 
@@ -2074,12 +2088,12 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,AntiPersonnel"/>
         </hardpoints>
 
-        <mech model="fire_falcon_FF-A" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
-        <mech model="fire_falcon_FF-B" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
-        <mech model="fire_falcon_FF-C" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
-        <mech model="fire_falcon_FF-D" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
-        <mech model="fire_falcon_FF-E" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
-        <mech model="fire_falcon_FF-Prime" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"/>
+        <mech model="fire_falcon_FF-A" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fire_falcon_FF-B" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fire_falcon_FF-C" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fire_falcon_FF-D" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fire_falcon_FF-E" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fire_falcon_FF-Prime" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="fire_falcon"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="firebee_FRB-1E" engineRating="210" engineType="standard">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -2134,27 +2148,32 @@
         </hardpoints>
 
         <mech model="gargoyle_GAR-A" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
         </mech>
         <mech model="gargoyle_GAR-B" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Missile"/>
         </mech>
         <mech model="gargoyle_GAR-C" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy,Energy"/>
         </mech>
-        <mech model="gargoyle_GAR-D" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
-        <mech model="gargoyle_GAR-D2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
-        <mech model="gargoyle_GAR-E" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
-        <mech model="gargoyle_GAR-E2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
+        <mech model="gargoyle_GAR-D" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="gargoyle_GAR-D2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="gargoyle_GAR-E" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="gargoyle_GAR-E2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
         <mech model="gargoyle_GAR-F2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Energy"/>
         </mech>
         <mech model="gargoyle_GAR-G2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Energy,Energy,Energy"/>
         </mech>
-        <mech model="gargoyle_GAR-H" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
-        <mech model="gargoyle_GAR-H2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
-        <mech model="gargoyle_GAR-Prime" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"/>
+        <mech model="gargoyle_GAR-H" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="gargoyle_GAR-H2" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="gargoyle_GAR-Prime" engineRating="400" engineType="XL" techBase="Clan" apply="gargoyle"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="garm_GRM-01A" engineRating="175" engineType="standard" endoSteel="true" ferroFibrous="true">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -2179,9 +2198,9 @@
         <mech model="granddragon_DRG-1G" engineRating="300" engineType="standard"/>
         <mech model="granddragon_DRG-1GK-DC" engineRating="300" engineType="standard"/>
         <mech model="granddragon_DRG-3K" engineRating="300" engineType="light" endoSteel="true" ferroFibrous="true"/>
-        <mech model="granddragon_DRG-5K" engineRating="360" engineType="XL"/>
-        <mech model="granddragon_DRG-5K-DC" engineRating="360" engineType="XL"/>
-        <mech model="granddragon_DRG-C" engineRating="360" engineType="XL"/>
+        <mech model="granddragon_DRG-5K" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="granddragon_DRG-5K-DC" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="granddragon_DRG-C" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="grandtitan">
             <add-hardpoint location="LeftTorso" weaponMounts="Missile, Missile, Missile"/>
@@ -2218,12 +2237,12 @@
             <add-hardpoint location="RightArm" weaponMounts="Ballistic, Energy, Energy"/>
         </hardpoints>
 
-        <mech model="grendel_GRD-A" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
-        <mech model="grendel_GRD-B" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
-        <mech model="grendel_GRD-C" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
-        <mech model="grendel_GRD-D" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
-        <mech model="grendel_GRD-E" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
-        <mech model="grendel_GRD-Prime" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"/>
+        <mech model="grendel_GRD-A" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="grendel_GRD-B" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="grendel_GRD-C" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="grendel_GRD-D" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="grendel_GRD-E" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="grendel_GRD-Prime" engineRating="315" engineType="XL" endoSteel="true" techBase="Clan" apply="grendel"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="griffin">
             <add-hardpoint location="LeftArm" weaponMounts="Energy, Energy, AntiPersonnel, AntiPersonnel"/>
@@ -2395,7 +2414,7 @@
             <add-hardpoint location="LeftTorso" weaponMounts="Energy"/>
         </mech>
 
-        <mech model="hellfire_HLF-1" engineRating="240" engineType="XL" ferroFibrous="true" techBase="Clan"/>
+        <mech model="hellfire_HLF-1" engineRating="240" engineType="XL" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="hellhound_HND-1" engineRating="300" engineType="XL" techBase="Clan"/>
         <mech model="hellhound_HND-2" engineRating="300" engineType="XL" techBase="Clan"/>
@@ -2412,17 +2431,20 @@
         </hardpoints>
 
         <mech model="hellion_HEN-A" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="hellion">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="Head" weaponMounts="Energy"/>
             <add-hardpoint location="LeftArm" weaponMounts="Missile"/>
             <add-hardpoint location="CenterTorso" weaponMounts="Missile"/>
             <add-hardpoint location="RightArm" weaponMounts="Missile"/>
         </mech>
-        <mech model="hellion_HEN-B" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="hellion"/>
+        <mech model="hellion_HEN-B" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="hellion"><add-tag tag="unit_speed_high"/></mech>
         <mech model="hellion_HEN-C" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="hellion">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Missile"/>
             <add-hardpoint location="RightTorso" weaponMounts="Missile"/>
         </mech>
         <mech model="hellion_HEN-Prime" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="hellion">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Missile"/>
             <add-hardpoint location="RightTorso" weaponMounts="Missile"/>
         </mech>
@@ -2431,15 +2453,15 @@
         <mech model="hercules_HRC-LS-9000" engineRating="350" engineType="XL" ferroFibrous="true"/>
         <mech model="hercules_HRC-LS-9001" engineRating="350" engineType="XL" ferroFibrous="true"/>
 
-        <mech model="hermes_HER-1Sb" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-3S" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-3S1" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-3S2" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-4K" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-4M" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="hermes_HER-4S" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"/>
+        <mech model="hermes_HER-1Sb" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-3S" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-3S1" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-3S2" engineRating="270" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-4K" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-4M" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="hermes_HER-4S" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
 
-        <mech model="hermes_ii_HER-2M" engineRating="280" engineType="standard"/>
+        <mech model="hermes_ii_HER-2M" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="hermes_ii_HER-2S" engineRating="240" engineType="standard"/>
         <mech model="hermes_ii_HER-2SR" engineRating="240" engineType="standard"/>
         <mech model="hermes_ii_HER-4KR" engineRating="240" engineType="standard"/>
@@ -2541,7 +2563,7 @@
         <mech model="hunchback_HBK-4P" engineRating="200" engineType="standard"/>
         <mech model="hunchback_HBK-4SP" engineRating="200" engineType="standard"/>
         <mech model="hunchback_HBK-4T" engineRating="250" engineType="standard"/>
-        <mech model="hunchback_HBK-4TD" engineRating="350" engineType="XL"/>
+        <mech model="hunchback_HBK-4TD" engineRating="350" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
         <mech model="hunchback_HBK-4U" engineRating="200" engineType="standard"/>
         <mech model="hunchback_HBK-5A" engineRating="200" engineType="standard">
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
@@ -2598,24 +2620,24 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy,Energy,Missile"/>
         </hardpoints>
 
-        <mech model="ice_ferret_IFR-A" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-A1" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-B" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-C" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-D" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-E" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-E2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-F2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-H" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-Prime" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-W" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
-        <mech model="ice_ferret_IFR-W2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"/>
+        <mech model="ice_ferret_IFR-A" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-A1" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-B" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-C" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-D" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-E" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-E2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-F2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-H" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-Prime" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-W" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ice_ferret_IFR-W2" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="ice_ferret"><add-tag tag="unit_speed_high"/></mech>
 
-        <mech model="incubus_INC-1" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="incubus_INC-2" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="incubus_INC-3" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="incubus_INC-7" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="incubus_INC-8" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
+        <mech model="incubus_INC-1" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="incubus_INC-2" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="incubus_INC-3" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="incubus_INC-7" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="incubus_INC-8" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="initiate_INI-02" engineRating="160" engineType="standard" endoSteel="true"/>
 
@@ -2663,12 +2685,13 @@
 
         <!-- Jenner IIC (ClanInvasion only - others in era-specific blocks) -->
         <mech model="jenner_iic_JR7-IIC-1" engineRating="315" engineType="XL" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
-        <mech model="jenner_iic_JR7-IIC-2" engineRating="315" engineType="XL" techBase="Clan"/>
-        <mech model="jenner_iic_JR7-IIC-3" engineRating="315" engineType="XL" techBase="Clan"/>
-        <mech model="jenner_iic_JR7-IIC-4" engineRating="315" engineType="XL" techBase="Clan"/>
+        <mech model="jenner_iic_JR7-IIC-2" engineRating="315" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jenner_iic_JR7-IIC-3" engineRating="315" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jenner_iic_JR7-IIC-4" engineRating="315" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="kingcrab">
             <add-hardpoint location="LeftArm" weaponMounts="Ballistic, Ballistic, Energy, Energy, AntiPersonnel"/>
@@ -2763,19 +2786,19 @@
         <mech model="kodiak_KDK-P1" engineRating="340" engineType="XL" techBase="Clan" apply="kodiak"/>
         <mech model="kodiak_KDK-P2" engineRating="255" engineType="XL" techBase="Clan" apply="kodiak"/>
 
-        <mech model="lancelot_LNC25-01" engineRating="360" engineType="XL"/>
-        <mech model="lancelot_LNC25-01b" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="lancelot_LNC25-01sl" engineRating="360" engineType="XL" ferroFibrous="true"/>
-        <mech model="lancelot_LNC25-01X" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true"/>
+        <mech model="lancelot_LNC25-01" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-01b" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-01sl" engineRating="360" engineType="XL" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-01X" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="lancelot_LNC25-02" engineRating="240" engineType="standard" apply="lancelot-missiles"/>
         <mech model="lancelot_LNC25-03" engineRating="300" engineType="XL" apply="lancelot-missiles"/>
-        <mech model="lancelot_LNC25-04" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" apply="lancelot-missiles"/>
-        <mech model="lancelot_LNC25-05" engineRating="360" engineType="XL"/>
-        <mech model="lancelot_LNC25-C" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan"/>
-        <mech model="lancelot_LNC25-C2" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan"/>
+        <mech model="lancelot_LNC25-04" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" apply="lancelot-missiles"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-05" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-C" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="lancelot_LNC25-C2" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Lamentor (LMT-1R only - later variants moved to Republic/DarkAge) -->
-        <mech model="lamentor_LMT-1R" engineRating="360" engineType="XL"/>
+        <mech model="lamentor_LMT-1R" engineRating="360" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Lao Hu - moved to CivilWar era -->
         <!-- Legacy - moved to CivilWar era -->
@@ -2822,26 +2845,32 @@
         </hardpoints>
 
         <mech model="linebacker_LBK-A" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="RightTorso" weaponMounts="Energy"/>
         </mech>
         <mech model="linebacker_LBK-B" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
         </mech>
         <mech model="linebacker_LBK-C" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Energy, Energy"/>
         </mech>
         <mech model="linebacker_LBK-D" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Missile, Missile"/>
             <add-hardpoint location="LeftTorso" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Missile, Missile"/>
         </mech>
         <mech model="linebacker_LBK-E" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Missile"/>
             <add-hardpoint location="RightArm" weaponMounts="Missile"/>
         </mech>
-        <mech model="linebacker_LBK-Prime" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker"/>
+        <mech model="linebacker_LBK-Prime" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker"><add-tag tag="unit_speed_high"/></mech>
         <mech model="linebacker_LBK-X" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="linebacker">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="Head" weaponMounts="Energy"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy, Energy, Energy, Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy, Energy, Energy, Energy"/>
@@ -3000,12 +3029,12 @@
         <mech model="mauler_MAL-C" engineRating="270" engineType="XL" ferroFibrous="true" apply="mauler"/>
 
         <!-- Men Shen (ClanInvasion only - later variants moved to Jihad/DarkAge) -->
-        <mech model="men_shen_MS1-O" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OA" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OB" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OC" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OD" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OT" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
+        <mech model="men_shen_MS1-O" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OA" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OB" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OC" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OD" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OT" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="merlin">
             <add-hardpoint location="LeftTorso" weaponMounts="Missile, AntiPersonnel"/>
@@ -3024,18 +3053,18 @@
         <mech model="merlin_MLN-1B1" engineRating="240" engineType="standard" apply="merlin"/>
         <mech model="merlin_MLN-2A" engineRating="240" engineType="XL" apply="merlin"/>
 
-        <mech model="mongoose_MON-66" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-66B" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-66CG" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-67" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-67L" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
+        <mech model="mongoose_MON-66" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-66B" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-66CG" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-67" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-67L" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="mongoose_MON-68" engineRating="175" engineType="standard" endoSteel="true" ferroFibrous="true"/>
         <mech model="mongoose_MON-68K" engineRating="175" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-69" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-69K" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-70" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="mongoose_MON-C" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="mongoose_MON-C2" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
+        <mech model="mongoose_MON-69" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-69K" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-70" engineRating="200" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-C" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_MON-C2" engineRating="200" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Naga (ClanInvasion only - NGA-T and NGA2-W moved to DarkAge) -->
         <!-- Naga Refit: Move fixed Arrow IV weapons to inventory -->
@@ -3105,8 +3134,8 @@
         </mech>
         <mech model="nova_cat_NCT-C" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"/>
         <mech model="nova_cat_NCT-D" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"/>
-        <mech model="nova_cat_NCT-PA" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"/>
-        <mech model="nova_cat_NCT-PJ" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"/>
+        <mech model="nova_cat_NCT-PA" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="nova_cat_NCT-PJ" engineRating="280" engineType="XL" techBase="Clan" apply="nova_cat"><add-tag tag="unit_speed_high"/></mech>
         <mech model="nova_cat_NCT-Prime" engineRating="280" engineType="XL" techBase="Clan">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Energy,Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy"/>
@@ -3203,10 +3232,11 @@
         <mech model="ostroc_OSR-2M" engineRating="300" engineType="standard" apply="ostroc"/>
         <mech model="ostroc_OSR-3C" engineRating="300" engineType="standard" apply="ostroc"/>
 
-        <mech model="ostscout_OTT-7J" engineRating="280" engineType="standard"/>
-        <mech model="ostscout_OTT-7Jb" engineRating="280" engineType="standard"/>
-        <mech model="ostscout_OTT-7JR" engineRating="280" engineType="standard"/>
+        <mech model="ostscout_OTT-7J" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ostscout_OTT-7Jb" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ostscout_OTT-7JR" engineRating="280" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="ostscout_OTT-7K" engineRating="280" engineType="standard">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="sacrificing its limited offensive capability to allow it to designate targets for Arrow IV artillery missiles." with="sacrificing its limited offensive capability to allow it to designate targets for its lance's missile fire."/>
             <add-hardpoint location="CenterTorso" weaponMounts="Energy"/>
@@ -3276,12 +3306,12 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy,Energy,Energy,Missile"/>
         </hardpoints>
 
-        <mech model="phantom_PTM-A" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
-        <mech model="phantom_PTM-B" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
-        <mech model="phantom_PTM-C" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
-        <mech model="phantom_PTM-D" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
-        <mech model="phantom_PTM-E" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
-        <mech model="phantom_PTM-Prime" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"/>
+        <mech model="phantom_PTM-A" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phantom_PTM-B" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phantom_PTM-C" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phantom_PTM-D" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phantom_PTM-E" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phantom_PTM-Prime" engineRating="360" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="phantom"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="phoenix_PX-1R" engineRating="240" engineType="standard"/>
         <mech model="phoenix_PX-3R" engineRating="250" engineType="standard"/>
@@ -3363,8 +3393,8 @@
 
         <!-- Rampage -->
         <mech model="rampage_RMP-2G" engineRating="255" engineType="standard"/>
-        <mech model="rampage_RMP-4G" engineRating="340" engineType="XL" endoSteel="true" apply="rampage-missiles"/>
-        <mech model="rampage_RMP-5G" engineRating="340" engineType="XL" endoSteel="true"/>
+        <mech model="rampage_RMP-4G" engineRating="340" engineType="XL" endoSteel="true" apply="rampage-missiles"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="rampage_RMP-5G" engineRating="340" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Raptor II - moved to Jihad era blocks -->
 
@@ -3431,27 +3461,34 @@
         </hardpoints>
 
         <mech model="shadow_cat_SHC-A" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-B" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-C" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-M" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-Prime" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-TC" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
         <mech model="shadow_cat_SHC-U" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat"/>
         <mech model="shadow_cat_SHC-V" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat"/>
         <mech model="shadow_cat_SHC-W" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat"/>
         <mech model="shadow_cat_SHC-X" engineRating="270" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadow_cat">
+            <add-tag tag="unit_speed_high"/>
             <add-inventory location="LeftTorso" item="Gear_MASC_CLAN" itemType="Upgrade"/>
         </mech>
 
@@ -3471,7 +3508,7 @@
         <mech model="shadowhawk_SHD-2I" engineRating="270" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2K" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2Ki" engineRating="270" engineType="standard" apply="shadowhawk-missiles"/>
-        <mech model="shadowhawk_SHD-2P" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
+        <mech model="shadowhawk_SHD-2P" engineRating="275" engineType="standard" apply="shadowhawk-missiles"><add-tag tag="unit_speed_high"/></mech>
         <mech model="shadowhawk_SHD-3H" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-3H2" engineRating="220" engineType="standard"/>
         <mech model="shadowhawk_SHD-5M" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
@@ -3505,10 +3542,10 @@
 
         <!-- Solitaire - moved to CivilWar era -->
 
-        <mech model="spartan_SPT-C" engineRating="400" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="spartan_SPT-N1" engineRating="400" engineType="XL"/>
-        <mech model="spartan_SPT-N2" engineRating="400" engineType="XL"/>
-        <mech model="spartan_SPT-NF" engineRating="400" engineType="XL"/>
+        <mech model="spartan_SPT-C" engineRating="400" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spartan_SPT-N1" engineRating="400" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spartan_SPT-N2" engineRating="400" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spartan_SPT-NF" engineRating="400" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Stalker (ClanInvasion only - removed non-existent variants, CivilWar/Jihad/DarkAge variants moved) -->
         <mech model="stalker_STK-3F" engineRating="255" engineType="standard"/>
@@ -3760,17 +3797,17 @@
             <add-hardpoint location="Head" weaponMounts="Energy"/>
         </mech>
 
-        <mech model="super_wasp_WSP-2A-X" engineRating="150" engineType="standard"/>
+        <mech model="super_wasp_WSP-2A-X" engineRating="150" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="supernova_SNV-1" engineRating="270" engineType="standard" techBase="Clan"/>
         <mech model="supernova_SNV-A" engineRating="270" engineType="standard" endoSteel="true" techBase="Clan"/>
         <mech model="supernova_SNV-C" engineRating="270" engineType="standard" endoSteel="true" techBase="Clan" apply="supernova-missiles"/>
 
-        <mech model="talon_TLN-3L" engineRating="300" engineType="XL" endoSteel="true"/>
-        <mech model="talon_TLN-5V" engineRating="280" engineType="XL"/>
+        <mech model="talon_TLN-3L" engineRating="300" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="talon_TLN-5V" engineRating="280" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
         <mech model="talon_TLN-5VNO" engineRating="210" engineType="standard"/>
-        <mech model="talon_TLN-5W" engineRating="280" engineType="XL"/>
-        <mech model="talon_TLN-5W-EC" engineRating="280" engineType="XL"><add-tag tag="unit_clan"/></mech>
+        <mech model="talon_TLN-5W" engineRating="280" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="talon_TLN-5W-EC" engineRating="280" engineType="XL"><add-tag tag="unit_clan"/><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="talos_TLS-1B" engineRating="200" engineType="standard">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -3804,7 +3841,7 @@
         <mech model="thorn_THE-F" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-N" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-N1" engineRating="120" engineType="standard" endoSteel="true"/>
-        <mech model="thorn_THE-Nb" engineRating="120" engineType="standard" endoSteel="true"/>
+        <mech model="thorn_THE-Nb" engineRating="120" engineType="standard" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="thorn_THE-N-EC" engineRating="120" engineType="standard" endoSteel="true" techBase="Clan" tasks="clan-early"><add-tag tag="unit_clan"/></mech>
         <mech model="thorn_THE-S" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-T" engineRating="120" engineType="standard" endoSteel="true"/>
@@ -3860,10 +3897,11 @@
 
         <!-- Ti Ts'ang (ClanInvasion only - removed non-existent variants, Jihad/Republic variants moved) -->
         <mech model="ti_tsang_TSG-9H" engineRating="360" engineType="XL" endoSteel="true">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="allows the 'Mech to call in highly accurate missile or artillery strikes." with="allows the 'Mech to call in highly accurate missile strikes."/>
         </mech>
-        <mech model="ti_tsang_TSG-9J" engineRating="360" engineType="XL" endoSteel="true"/>
+        <mech model="ti_tsang_TSG-9J" engineRating="360" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Tian-Zong - moved to DarkAge era -->
 
@@ -4038,6 +4076,7 @@
         </hardpoints>
 
         <mech model="valkyrie_ii_VLK-II-1A" engineRating="360" engineType="XL" apply="valkyrie_ii">
+            <add-tag tag="unit_speed_high"/>
             <remove-inventory item="Gear_Cockpit_LifeSupportA_Piloting"/>
             <remove-inventory item="Gear_Cockpit_LifeSupportB_Tactics"/>
             <!-- Gear_Cockpit_Siri-->
@@ -4061,10 +4100,10 @@
         <mech model="vapor_eagle_VGL-5" engineRating="330" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="vapor_eagle"/>
         <mech model="vapor_eagle_VGL-6" engineRating="330" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="vapor_eagle"/>
 
-        <mech model="venom_SDR-9K" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="venom_SDR-9KA" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="venom_SDR-9KB" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"/>
-        <mech model="venom_SDR-10K" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"/>
+        <mech model="venom_SDR-9K" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="venom_SDR-9KA" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="venom_SDR-9KB" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="venom_SDR-10K" engineRating="280" engineType="XL" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="victor">
             <add-hardpoint location="LeftArm" weaponMounts="Ballistic, Ballistic, Energy, Energy"/>
@@ -4129,22 +4168,24 @@
         </hardpoints>
 
         <mech model="viper_VPR-3X" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-A" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-B" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-C" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-D" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-E" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
+        <mech model="viper_VPR-A" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-B" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-C" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-D" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-E" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
         <mech model="viper_VPR-E2" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
-        <mech model="viper_VPR-F2" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-Prime" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
-        <mech model="viper_VPR-S" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
+        <mech model="viper_VPR-F2" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-Prime" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="viper_VPR-S" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
         <mech model="viper_VPR-V" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy"/>
         </mech>
-        <mech model="viper_VPR-W" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
+        <mech model="viper_VPR-W" engineRating="320" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"><add-tag tag="unit_speed_high"/></mech>
         <mech model="viper_VPR-X" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="viper_VPR"/>
 
         <mech model="visionquest_VQ-1" engineRating="300" engineType="XL" endoSteel="true" ferroFibrous="true"/>
@@ -4231,7 +4272,7 @@
             <move-fixedEquipment item="Unique_Weapon_AMS_Laser_Prototype" with="Unique_Weapon_AMS_Laser_Prototype" itemType="Weapon"/>
         </mech>
         <mech model="wolfhound_WLF-2" engineRating="210" engineType="standard"/>
-        <mech model="wolfhound_WLF-3-WDR" engineRating="210" engineType="XL" ferroFibrous="true" techBase="Clan"/>
+        <mech model="wolfhound_WLF-3-WDR" engineRating="210" engineType="XL" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
         <mech model="wolfhound_WLF-7S" engineRating="210" engineType="standard"/>
 
         <mech model="wolfhound_iic_WLF-IIC-3" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
@@ -4263,14 +4304,14 @@
         <mech model="wolverine_WVR-6RR" engineRating="275" engineType="XL" apply="wolverine"/>
         <mech model="wolverine_WVR-6SL" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wolverine"/>
         <mech model="wolverine_WVR-6T" engineRating="275" engineType="XL" apply="wolverine"/>
-        <mech model="wolverine_WVR-7D" engineRating="275" engineType="XL" ferroFibrous="true" apply="wolverine"/>
+        <mech model="wolverine_WVR-7D" engineRating="275" engineType="XL" ferroFibrous="true" apply="wolverine"><add-tag tag="unit_speed_high"/></mech>
         <mech model="wolverine_WVR-7K" engineRating="280" engineType="XL" endoSteel="true" apply="wolverine"/>
-        <mech model="wolverine_WVR-7M" engineRating="275" engineType="XL" apply="wolverine"/>
-        <mech model="wolverine_WVR-8Kp" engineRating="275" engineType="XL" endoSteel="true" apply="wolverine"/>
+        <mech model="wolverine_WVR-7M" engineRating="275" engineType="XL" apply="wolverine"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="wolverine_WVR-8Kp" engineRating="275" engineType="XL" endoSteel="true" apply="wolverine"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="wolverine_ii_WVR-7H" engineRating="275" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wolverine"/>
 
-        <mech model="wolverine_iic_WVR-IIC" engineRating="275" engineType="XL" endoSteel="true" techBase="Clan" apply="wolverine"/>
+        <mech model="wolverine_iic_WVR-IIC" engineRating="275" engineType="XL" endoSteel="true" techBase="Clan" apply="wolverine"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="woodsman">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Energy"/>
@@ -4280,9 +4321,9 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy"/>
         </hardpoints>
 
-        <mech model="woodsman_WMN-A" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"/>
-        <mech model="woodsman_WMN-B" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"/>
-        <mech model="woodsman_WMN-Prime" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"/>
+        <mech model="woodsman_WMN-A" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="woodsman_WMN-B" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="woodsman_WMN-Prime" engineRating="300" engineType="standard" endoSteel="true" techBase="Clan" apply="woodsman"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="woodsman_ii">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Energy"/>
@@ -4292,25 +4333,26 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy,Energy"/>
         </hardpoints>
 
-        <mech model="woodsman_ii_WMN2-A" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="woodsman_ii"/>
+        <mech model="woodsman_ii_WMN2-A" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="woodsman_ii"><add-tag tag="unit_speed_high"/></mech>
         <mech model="woodsman_ii_WMN2-B" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="woodsman_ii">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Missile,Missile"/>
             <add-hardpoint location="RightArm" weaponMounts="Missile,Missile"/>
         </mech>
-        <mech model="woodsman_ii_WMN2-Prime" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="woodsman_ii"/>
+        <mech model="woodsman_ii_WMN2-Prime" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="woodsman_ii"><add-tag tag="unit_speed_high"/></mech>
 
         <hardpoints id="wraith">
             <add-hardpoint location="LeftTorso" weaponMounts="Missile"/>
             <add-hardpoint location="RightTorso" weaponMounts="Missile"/>
         </hardpoints>
 
-        <mech model="wraith_WRT-TR1" engineRating="385" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wraith"/>
-        <mech model="wraith_WRT-TR2" engineRating="385" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wraith"/>
+        <mech model="wraith_WRT-TR1" engineRating="385" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wraith"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="wraith_WRT-TR2" engineRating="385" engineType="XL" endoSteel="true" ferroFibrous="true" apply="wraith"><add-tag tag="unit_speed_high"/></mech>
 
         <mech model="wyvern_WVE-5N" engineRating="180" engineType="standard" endoSteel="true"/>
         <mech model="wyvern_WVE-5Nb" engineRating="180" engineType="XL" endoSteel="true"/>
         <mech model="wyvern_WVE-5Nsl" engineRating="180" engineType="standard" endoSteel="true"/>
-        <mech model="wyvern_WVE-5UX" engineRating="180" engineType="standard" endoSteel="true"/>
+        <mech model="wyvern_WVE-5UX" engineRating="180" engineType="standard" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="wyvern_WVE-6N" engineRating="180" engineType="standard" endoSteel="true"/>
         <mech model="wyvern_WVE-9N" engineRating="180" engineType="standard" endoSteel="true"/>
 
@@ -4389,19 +4431,19 @@
         <chassisdef source="${clanInvasion}/HeavyMetal/chassis" dest="${target}/chassis" tasks="chassis-standard" postTasks="chassis-omni"/>
 
         <!-- Phoenix Hawk (ClanInvasion) -->
-        <mech model="phoenixhawk_PXH-1" engineRating="270" engineType="standard"/>
-        <mech model="phoenixhawk_PXH-1b" engineRating="270" engineType="standard"/>
+        <mech model="phoenixhawk_PXH-1" engineRating="270" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phoenixhawk_PXH-1b" engineRating="270" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_PXH-1bC" engineRating="270" engineType="standard">
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="allow the Mech to spot for allied artillery and support assets, while" with="allow the Mech to spot for allied fire-support assets, while"/>
         </mech>
         <mech model="phoenixhawk_PXH-1c" engineRating="270" engineType="standard"/>
-        <mech model="phoenixhawk_PXH-1C_C" engineRating="270" engineType="standard"/>
+        <mech model="phoenixhawk_PXH-1C_C" engineRating="270" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_PXH-1D" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1-EC" engineRating="270" engineType="standard" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="phoenixhawk_PXH-1GD" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1GS" engineRating="270" engineType="standard"/>
-        <mech model="phoenixhawk_PXH-1K" engineRating="270" engineType="standard"/>
+        <mech model="phoenixhawk_PXH-1K" engineRating="270" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_PXH-1Kk" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1KR" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1P" engineRating="270" engineType="standard"/>
@@ -4412,13 +4454,14 @@
         <mech model="phoenixhawk_PXH-3D" engineRating="270" engineType="XL"/>
         <mech model="phoenixhawk_PXH-3K" engineRating="270" engineType="XL"/>
         <mech model="phoenixhawk_PXH-3M" engineRating="270" engineType="XL"/>
-        <mech model="phoenixhawk_PXH-3S" engineRating="270" engineType="XL"/>
+        <mech model="phoenixhawk_PXH-3S" engineRating="270" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_PXH-C" engineRating="270" engineType="XL" techBase="Clan"/>
 
         <!-- Phoenix Hawk IIC (ClanInvasion) -->
-        <mech model="phoenixhawk_iic_PXH-IIC" engineRating="400" engineType="XL" techBase="Clan"/>
-        <mech model="phoenixhawk_iic_PXH-IIC-2" engineRating="400" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_iic_PXH-IIC" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phoenixhawk_iic_PXH-IIC-2" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_iic_PXH-IIC-9" engineRating="400" engineType="XL" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
@@ -4543,7 +4586,7 @@
         <mech model="hunchback_iic_HBK-IIC-3" engineRating="200" engineType="XL" techBase="Clan"/>
 
         <!-- Jenner IIC (CivilWar) -->
-        <mech model="jenner_iic_JR7-IIC-A" engineRating="315" engineType="XL" techBase="Clan"/>
+        <mech model="jenner_iic_JR7-IIC-A" engineRating="315" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Legacy -->
         <mech model="legacy_LGC-01" engineRating="250" engineType="XL" endoSteel="true"/>
@@ -4566,15 +4609,15 @@
 
         <!-- Caesar (CivilWar) -->
         <mech model="caesar_CES-3S" engineRating="280" engineType="light" endoSteel="true"/>
-        <mech model="caesar_CES-4R" engineRating="280" engineType="XL" ferroFibrous="true"/>
+        <mech model="caesar_CES-4R" engineRating="280" engineType="XL" ferroFibrous="true"><add-tag tag="unit_speed_high"/></mech>
         <mech model="caesar_CES-4S" engineRating="280" engineType="light" endoSteel="true"/>
 
         <!-- Solitaire -->
-        <mech model="solitaire_SIE-1" engineRating="250" engineType="XL" endoSteel="true"/>
+        <mech model="solitaire_SIE-1" engineRating="250" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Nexus II -->
-        <mech model="nexus_ii_NXS2-A" engineRating="250" engineType="XL" endoSteel="true"/>
-        <mech model="nexus_ii_NXS2-B" engineRating="250" engineType="XL" endoSteel="true"/>
+        <mech model="nexus_ii_NXS2-A" engineRating="250" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="nexus_ii_NXS2-B" engineRating="250" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Night Gyr (CivilWar) -->
         <mech model="night_gyr_NTG-H" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
@@ -4625,7 +4668,7 @@
 
         <!-- Hellspawn (CivilWar only - 8E/9F/10G/10SR moved to Jihad) -->
         <mech model="hellspawn_HSN-7D" engineRating="270" engineType="XL"/>
-        <mech model="hellspawn_HSN-8D" engineRating="270" engineType="XL"/>
+        <mech model="hellspawn_HSN-8D" engineRating="270" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 
     <!-- CivilWar Heavy Metal mechs -->
@@ -4641,11 +4684,11 @@
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="allowing it mark enemy units for bombardment by artillery, as well as" with="allowing it mark enemy units for bombardment by the rest of its lance, as well as"/>
         </mech>
-        <mech model="phoenixhawk_PXH-7S" engineRating="270" engineType="XL"/>
+        <mech model="phoenixhawk_PXH-7S" engineRating="270" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Phoenix Hawk IIC (CivilWar) -->
-        <mech model="phoenixhawk_iic_PXH-IIC-3" engineRating="400" engineType="XL" techBase="Clan"/>
-        <mech model="phoenixhawk_iic_PXH-IIC-4" engineRating="400" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_iic_PXH-IIC-3" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="phoenixhawk_iic_PXH-IIC-4" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 
     <!-- CivilWar Urban Warfare mechs -->
@@ -4829,9 +4872,9 @@
         <mech model="hunchback_iic_HBK-IIC-4" engineRating="200" engineType="XL" techBase="Clan"/>
 
         <!-- Men Shen (Jihad) -->
-        <mech model="men_shen_MS1-OE" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OF" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
-        <mech model="men_shen_MS1-OU" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
+        <mech model="men_shen_MS1-OE" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OF" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OU" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Mad Cat III (Jihad) -->
         <hardpoints id="mad_cat_iii">
@@ -4859,7 +4902,7 @@
 
         <!-- Quickdraw (Jihad) -->
         <mech model="quickdraw_QKD-5Mr" engineRating="300" engineType="standard" apply="quickdraw"/>
-        <mech model="quickdraw_QKD-7X" engineRating="300" engineType="standard" apply="quickdraw"/>
+        <mech model="quickdraw_QKD-7X" engineRating="300" engineType="standard" apply="quickdraw"><add-tag tag="unit_speed_high"/></mech>
         <mech model="quickdraw_QKD-8X" engineRating="300" engineType="standard" apply="quickdraw"/>
 
         <!-- Ryoken II (Jihad) - missile hardpoint additions for Fire Support variants -->
@@ -4910,8 +4953,8 @@
         <mech model="stalker_STK-7C3BS" engineRating="255" engineType="standard"/>
 
         <!-- Ti Ts'ang (Jihad) -->
-        <mech model="ti_tsang_TSG-9C" engineRating="360" engineType="XL" endoSteel="true"/>
-        <mech model="ti_tsang_TSG-9DDC" engineRating="360" engineType="XL" endoSteel="true"/>
+        <mech model="ti_tsang_TSG-9C" engineRating="360" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ti_tsang_TSG-9DDC" engineRating="360" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Trebuchet (Jihad) -->
         <mech model="trebuchet_TBT-8B" engineRating="250" engineType="standard"/>
@@ -4923,7 +4966,7 @@
         <mech model="deva_C-DVA-OC_comminus" engineRating="210" engineType="standard" techBase="Clan" apply="deva-extra"/>
         <mech model="deva_C-DVA-OD_luminos" engineRating="210" engineType="standard" techBase="Clan" apply="deva-extra"/>
         <mech model="deva_C-DVA-OE_eminus" engineRating="210" engineType="standard" techBase="Clan" apply="deva-extra"/>
-        <mech model="deva_C-DVA-OS_caelestis" engineRating="210" engineType="standard" techBase="Clan" apply="deva-extra"/>
+        <mech model="deva_C-DVA-OS_caelestis" engineRating="210" engineType="standard" techBase="Clan" apply="deva-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Hellstar -->
         <mech model="hellstar_HST-1" engineRating="380" engineType="XL" techBase="Clan" apply="hellstar-missiles"/>
@@ -4938,15 +4981,18 @@
 
         <!-- Legionnaire (Jihad only - LGN-2K moved to Republic) -->
         <mech model="legionnaire_LGN-2D" engineRating="350" engineType="XL">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-139: BC Jam retired (jamming unsupported); RAC/5 boat, already has Ballistic+Recoil, lacks Crit -->
             <swap-inventory item="Gear_TargetingTrackingSystem_Jam" with="Gear_TargetingTrackingSystem_Crit"/>
         </mech>
-        <mech model="legionnaire_LGN-2F" engineRating="350" engineType="XL"/>
+        <mech model="legionnaire_LGN-2F" engineRating="350" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
         <mech model="legionnaire_LGN-2XA" engineRating="350" engineType="XL">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="mounts an Arrow IV launcher in the right arm and torso." with="mounts an ELRM-20 launcher in the right arm and torso."/>
         </mech>
         <mech model="legionnaire_LGN-2XU" engineRating="350" engineType="XL">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-139: BC Jam retired (jamming unsupported); UAC/10, has Ballistic+Range+Recoil, lacks Gunnery -->
             <swap-inventory item="Gear_TargetingTrackingSystem_Jam" with="Gear_TargetingTrackingSystem_Gunnery"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -4955,10 +5001,10 @@
 
         <!-- Raptor II -->
         <!-- raptor_ii_RPT-2L: deleted upstream in RT-master, removed for migration (TKT-032) -->
-        <mech model="raptor_ii_RPT-2X" engineRating="240" engineType="XL" apply="raptor_ii-extra"/>
-        <mech model="raptor_ii_RPT-2X1" engineRating="240" engineType="XL" apply="raptor_ii-extra"/>
-        <mech model="raptor_ii_RPT-3X" engineRating="240" engineType="XL" apply="raptor_ii-extra"/>
-        <mech model="raptor_ii_RPT-5X" engineRating="240" engineType="XL" apply="raptor_ii-extra"/>
+        <mech model="raptor_ii_RPT-2X" engineRating="240" engineType="XL" apply="raptor_ii-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="raptor_ii_RPT-2X1" engineRating="240" engineType="XL" apply="raptor_ii-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="raptor_ii_RPT-3X" engineRating="240" engineType="XL" apply="raptor_ii-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="raptor_ii_RPT-5X" engineRating="240" engineType="XL" apply="raptor_ii-extra"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 
     <!-- Jihad HeavyMetal mechs -->
@@ -4970,14 +5016,15 @@
         <mech model="phoenixhawk_PXH-4W" engineRating="270" engineType="XL"/>
         <mech model="phoenixhawk_PXH-5L" engineRating="270" engineType="XL"/>
         <mech model="phoenixhawk_PXH-7K" engineRating="270" engineType="XL"/>
-        <mech model="phoenixhawk_PXH-8CS" engineRating="270" engineType="XL"/>
+        <mech model="phoenixhawk_PXH-8CS" engineRating="270" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Phoenix Hawk IIC (Jihad) -->
         <mech model="phoenixhawk_iic_PXH-IIC-5" engineRating="400" engineType="XL" techBase="Clan">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
-        <mech model="phoenixhawk_iic_PXH-IIC-6" engineRating="400" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_iic_PXH-IIC-6" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
         <mech model="phoenixhawk_iic_PXH-IIC-7" engineRating="400" engineType="XL" techBase="Clan"/>
     </copy>
 
@@ -5053,22 +5100,23 @@
         <mech model="albatross_ALB-C" engineRating="380" engineType="XL"><add-tag tag="unit_clan"/></mech>
 
         <!-- Gunsmith -->
-        <mech model="gunsmith_CH11-NG" engineRating="250" engineType="XL"/>
+        <mech model="gunsmith_CH11-NG" engineRating="250" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Hammerhead -->
         <mech model="hammerhead_HMD-Prime" engineRating="270" engineType="XL" techBase="Clan"/>
 
         <!-- Jackalope -->
-        <mech model="jackalope_JLP-BD" engineRating="240" engineType="XL" techBase="Clan"/>
-        <mech model="jackalope_JLP-C" engineRating="240" engineType="XL" techBase="Clan"/>
-        <mech model="jackalope_JLP-IC" engineRating="240" engineType="XL" techBase="Clan"/>
-        <mech model="jackalope_JLP-KA" engineRating="240" engineType="XL" techBase="Clan"/>
+        <mech model="jackalope_JLP-BD" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jackalope_JLP-C" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jackalope_JLP-IC" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jackalope_JLP-KA" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
         <mech model="jackalope_JLP-KB" engineRating="240" engineType="XL" techBase="Clan" apply="jackalope-KB-extra">
+            <add-tag tag="unit_speed_high"/>
             <!-- vanilla 1-slot head can't fit the 2-slot Advanced AMS; move it to the torso with its ammo -->
             <move-inventory item="Weapon_AMS_Advanced" location="LeftTorso"/>
         </mech>
-        <mech model="jackalope_JLP-KW" engineRating="240" engineType="XL" techBase="Clan"/>
-        <mech model="jackalope_JLP-NH" engineRating="240" engineType="XL" techBase="Clan"/>
+        <mech model="jackalope_JLP-KW" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jackalope_JLP-NH" engineRating="240" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Lament (DarkAge) -->
         <mech model="lament_LMT-2D" engineRating="360" engineType="XL"/>
@@ -5077,7 +5125,7 @@
         <mech model="lament_LMT-4RC" engineRating="360" engineType="XL"/>
 
         <!-- Men Shen (DarkAge) -->
-        <mech model="men_shen_MS1-OG" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"/>
+        <mech model="men_shen_MS1-OG" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Mad Cat III (DarkAge) -->
         <!-- mad_cat_III-Z: deleted upstream in RT-master, removed for migration (TKT-032) -->
@@ -5095,15 +5143,15 @@
         <mech model="naga_ii_NGA2-W" engineRating="400" engineType="XL" endoSteel="true" techBase="Clan" apply="naga_ii-extra"/>
 
         <!-- Night Gyr (DarkAge) -->
-        <mech model="night_gyr_NTG-G" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
+        <mech model="night_gyr_NTG-G" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"><add-tag tag="unit_speed_high"/></mech>
         <mech model="night_gyr_NTG-T" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
-        <mech model="night_gyr_NTG-TT" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
+        <mech model="night_gyr_NTG-TT" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Pack Hunter (DarkAge) -->
-        <mech model="pack_hunter_PH-5" engineRating="270" engineType="XL" techBase="Clan"/>
+        <mech model="pack_hunter_PH-5" engineRating="270" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Quickdraw (DarkAge) -->
-        <mech model="quickdraw_QKD-9G" engineRating="300" engineType="standard" apply="quickdraw"/>
+        <mech model="quickdraw_QKD-9G" engineRating="300" engineType="standard" apply="quickdraw"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Savage Wolf / Mad Cat IV (DarkAge) - TKT-069 2026-09-22.
              USER OVERRIDE of the geometry-borrow rule: these reuse the Mad Cat Mk II model
@@ -5159,7 +5207,7 @@
 
         <!-- Trebuchet (DarkAge) -->
         <mech model="trebuchet_TBT-9N" engineRating="250" engineType="standard"/>
-        <mech model="trebuchet_TBT-9R" engineRating="250" engineType="standard"/>
+        <mech model="trebuchet_TBT-9R" engineRating="250" engineType="standard"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Black Knight (DarkAge) -->
         <mech model="blackknight_BLK-NT-5H" engineRating="300" engineType="standard"/>
@@ -5167,7 +5215,7 @@
 
         <!-- Blood Asp (DarkAge) -->
         <mech model="blood_asp_BAS-I" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan" apply="blood_asp-extra"/>
-        <mech model="blood_asp_BAS-T" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan" apply="blood_asp-extra"/>
+        <mech model="blood_asp_BAS-T" engineRating="360" engineType="XL" endoSteel="true" techBase="Clan" apply="blood_asp-extra"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Executioner (DarkAge) -->
         <mech model="executioner_EXE-T" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
@@ -5192,10 +5240,10 @@
         -->
 
         <!-- Hunchback (DarkAge) -->
-        <mech model="hunchback_HBK-7S" engineRating="200" engineType="XL"/>
+        <mech model="hunchback_HBK-7S" engineRating="200" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Jenner IIC (DarkAge) -->
-        <mech model="jenner_iic_JR7-IIC-5" engineRating="315" engineType="XL" techBase="Clan"/>
+        <mech model="jenner_iic_JR7-IIC-5" engineRating="315" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 
     <!-- DarkAge HeavyMetal mechs -->
@@ -5205,10 +5253,10 @@
 
         <!-- Phoenix Hawk (DarkAge) -->
         <mech model="phoenixhawk_PXH-9" engineRating="270" engineType="XL"/>
-        <mech model="phoenixhawk_PXH-C2" engineRating="270" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_PXH-C2" engineRating="270" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Phoenix Hawk IIC (DarkAge) -->
-        <mech model="phoenixhawk_iic_PXH-IIC-10" engineRating="400" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_iic_PXH-IIC-10" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 
     <!-- ========================================== -->
@@ -5280,9 +5328,9 @@
         <mech model="emperor_EMP-8L" engineRating="270" engineType="XL" apply="emperor"/>
 
         <!-- Executioner (Republic) -->
-        <mech model="executioner_EXE-F" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
+        <mech model="executioner_EXE-F" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"><add-tag tag="unit_speed_high"/></mech>
         <mech model="executioner_EXE-G" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
-        <mech model="executioner_EXE-I" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
+        <mech model="executioner_EXE-I" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"><add-tag tag="unit_speed_high"/></mech>
         <mech model="executioner_EXE-J" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
         <mech model="executioner_EXE-L" engineRating="380" engineType="XL" techBase="Clan" apply="executioner-extra"/>
 
@@ -5301,7 +5349,7 @@
         <mech model="hauptmann_HA1-OM" engineRating="285" engineType="standard" apply="hauptmann-extra"/>
 
         <!-- Legionnaire (Republic) -->
-        <mech model="legionnaire_LGN-2K" engineRating="350" engineType="XL"/>
+        <mech model="legionnaire_LGN-2K" engineRating="350" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Hunchback (Republic) -->
         <mech model="hunchback_HBK-6K" engineRating="200" engineType="XL"/>
@@ -5326,7 +5374,7 @@
         <mech model="mad_cat_mk_ii_MCII-5" engineRating="360" engineType="XL" techBase="Clan" apply="mad_cat_mk_ii"/>
 
         <!-- Maelstrom (Republic) -->
-        <mech model="maelstrom_MTR-7K" engineRating="375" engineType="XL"/>
+        <mech model="maelstrom_MTR-7K" engineRating="375" engineType="XL"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Quickdraw (Republic) -->
         <mech model="quickdraw_QKD-8P" engineRating="300" engineType="standard" apply="quickdraw"/>
@@ -5336,7 +5384,7 @@
         </mech>
 
         <!-- Ti Ts'ang (Republic) -->
-        <mech model="ti_tsang_TSG-10L" engineRating="360" engineType="XL" endoSteel="true"/>
+        <mech model="ti_tsang_TSG-10L" engineRating="360" engineType="XL" endoSteel="true"><add-tag tag="unit_speed_high"/></mech>
 
         <!-- Trebuchet (Republic) -->
         <mech model="trebuchet_TBT-K7R" engineRating="250" engineType="standard" apply="trebuchet-extra"/>
@@ -5360,19 +5408,19 @@
         <!-- Sentinel (40t medium) new variants (STN-1S/3K/3KA/3KB/3L/3Lb/3L-EC/3M already in roster) -->
         <mech model="sentinel_STN-4D"/>
         <mech model="sentinel_STN-5WB"/>
-        <mech model="sentinel_STN-6EX"/>
-        <mech model="sentinel_STN-6K"/>
+        <mech model="sentinel_STN-6EX"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="sentinel_STN-6K"><add-tag tag="unit_speed_high"/></mech>
         <mech model="sentinel_STN-6S"/>
-        <mech model="sentinel_STN-7K"/>
+        <mech model="sentinel_STN-7K"><add-tag tag="unit_speed_high"/></mech>
         <mech model="sentinel_STN-C"/>
         <!-- Dragon Fire (75t heavy) new variants (DGR-3F/4F already in roster; _gregory hero skipped) -->
         <mech model="dragonfire_DGR-46N"/>
         <mech model="dragonfire_DGR-5F"/>
         <mech model="dragonfire_DGR-6FC"/>
-        <mech model="dragonfire_DGR-7K"/>
+        <mech model="dragonfire_DGR-7K"><add-tag tag="unit_speed_high"/></mech>
         <mech model="dragonfire_DGR-9D"/>
         <!-- Dangling-ref audit fixes (TKT-023 class): own-geometry variants already referenced in btVariants but never generated -->
-        <mech model="raven_RVN-H"/>
+        <mech model="raven_RVN-H"><add-tag tag="unit_speed_high"/></mech>
         <mech model="stalker_STK-M"/>
         <mech model="trebuchet_TBT-LG"/>
         <!-- ===== Clan roster additions 2026-06-14 (TKT-038: own-geometry Clan mechs, research-world gated) ===== -->
@@ -5381,10 +5429,10 @@
         <!-- archer_iic -->
         <mech model="archer_iic_ARC-IIC-1"/>
         <!-- arctic_wolf_ii -->
-        <mech model="arctic_wolf_ii_ACWII-A"/>
-        <mech model="arctic_wolf_ii_ACWII-B"/>
-        <mech model="arctic_wolf_ii_ACWII-C"/>
-        <mech model="arctic_wolf_ii_ACWII-Prime"/>
+        <mech model="arctic_wolf_ii_ACWII-A"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_wolf_ii_ACWII-B"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_wolf_ii_ACWII-C"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="arctic_wolf_ii_ACWII-Prime"><add-tag tag="unit_speed_high"/></mech>
         <!-- bane -->
         <mech model="bane_B-1">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -5451,13 +5499,13 @@
         <mech model="glassspider_GLS-1"/>
         <mech model="glassspider_GLS-2"/>
         <mech model="glassspider_GLS-3"/>
-        <mech model="glassspider_GLS-4"/>
+        <mech model="glassspider_GLS-4"><add-tag tag="unit_speed_high"/></mech>
         <!-- jade_phoenix -->
         <mech model="jade_phoenix_JPH-A"/>
         <mech model="jade_phoenix_JPH-B"/>
         <mech model="jade_phoenix_JPH-C"/>
         <mech model="jade_phoenix_JPH-D"/>
-        <mech model="jade_phoenix_JPH-E"/>
+        <mech model="jade_phoenix_JPH-E"><add-tag tag="unit_speed_high"/></mech>
         <mech model="jade_phoenix_JPH-Prime"/>
         <!-- kodiak_ii -->
         <mech model="kodiak_ii_KDK2-1"/>
@@ -5471,7 +5519,7 @@
         <!-- lupus -->
         <mech model="lupus_LUPUS-A"/>
         <mech model="lupus_LUPUS-B"/>
-        <mech model="lupus_LUPUS-C"/>
+        <mech model="lupus_LUPUS-C"><add-tag tag="unit_speed_high"/></mech>
         <mech model="lupus_LUPUS-D"/>
         <mech model="lupus_LUPUS-Prime"/>
         <!-- minsk -->
@@ -5494,7 +5542,7 @@
         <mech model="annihilator_ANH-1E"/>
         <mech model="archer_ARC-2K"/>
         <mech model="archer_ARC-2W"/>
-        <mech model="assassin_ASN-SB"/>
+        <mech model="assassin_ASN-SB"><add-tag tag="unit_speed_high"/></mech>
         <mech model="atlas_AS7-A"/>
         <mech model="atlas_AS7-D-DC"/>
         <mech model="atlas_AS7-LL"/>
@@ -5517,15 +5565,15 @@
         <mech model="firestarter_FS9-K"/>
         <mech model="firestarter_FS9-M"/>
         <!-- flea_FLE-14 dropped: engine rating below RapidMech FusionEngine table -->
-        <mech model="flea_FLE-16"/>
+        <mech model="flea_FLE-16"><add-tag tag="unit_speed_high"/></mech>
         <mech model="hatchetman_HCT-3G"/>
         <mech model="hatchetman_HCT-3NH"/>
         <mech model="jenner_JR7-A"/>
         <mech model="jenner_JR7-F"/>
-        <mech model="locust_LCT-1L"/>
-        <mech model="locust_LCT-3V"/>
+        <mech model="locust_LCT-1L"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="locust_LCT-3V"><add-tag tag="unit_speed_high"/></mech>
         <mech model="raven_RVN-3X"/>
-        <mech model="spider_SDR-5D"/>
+        <mech model="spider_SDR-5D"><add-tag tag="unit_speed_high"/></mech>
         <!-- urbanmech_UM-R60C dropped: engine rating below RapidMech FusionEngine table -->
         <!-- urbanmech_UM-R60X dropped: engine rating below RapidMech FusionEngine table -->
         <!-- argus -->
@@ -5533,7 +5581,7 @@
         <mech model="argus_AGS-2D"/>
         <mech model="argus_AGS-3D"/>
         <mech model="argus_AGS-4D"/>
-        <mech model="argus_AGS-5D"/>
+        <mech model="argus_AGS-5D"><add-tag tag="unit_speed_high"/></mech>
         <mech model="argus_AGS-6F"/>
         <mech model="argus_AGS-8DX"/>
         <!-- balar -->
@@ -5568,7 +5616,7 @@
         <mech model="champion_CHP-INV"/>
         <!-- chimera -->
         <mech model="chimera_CMA-1S"/>
-        <mech model="chimera_CMA-2K"/>
+        <mech model="chimera_CMA-2K"><add-tag tag="unit_speed_high"/></mech>
         <mech model="chimera_CMA-C"/>
         <!-- cossack -->
         <mech model="cossack_C-1FC"/>
@@ -5585,7 +5633,7 @@
         <mech model="daikyu_DAI-01"/>
         <mech model="daikyu_DAI-01r"/>
         <mech model="daikyu_DAI-02"/>
-        <mech model="daikyu_DAI-03"/>
+        <mech model="daikyu_DAI-03"><add-tag tag="unit_speed_high"/></mech>
         <!-- doloire -->
         <mech model="doloire_DLR-O"/>
         <mech model="doloire_DLR-OA"/>
@@ -5605,19 +5653,20 @@
         <mech model="fafnir_ii_FNR2-5-B"/>
         <mech model="fafnir_ii_FNR2-5-C"/>
         <!-- ferdelance -->
-        <mech model="ferdelance_FDL-1"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
-        <mech model="ferdelance_FDL-2"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
-        <mech model="ferdelance_FDL-3"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
-        <mech model="ferdelance_FDL-4"><set-icon icon="uixTxrIcon_ferdelance"/></mech>
+        <mech model="ferdelance_FDL-1"><set-icon icon="uixTxrIcon_ferdelance"/><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ferdelance_FDL-2"><set-icon icon="uixTxrIcon_ferdelance"/><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ferdelance_FDL-3"><set-icon icon="uixTxrIcon_ferdelance"/><add-tag tag="unit_speed_high"/></mech>
+        <mech model="ferdelance_FDL-4"><set-icon icon="uixTxrIcon_ferdelance"/><add-tag tag="unit_speed_high"/></mech>
         <!-- fireball -->
-        <mech model="fireball_ALM-10D"/>
+        <mech model="fireball_ALM-10D"><add-tag tag="unit_speed_high"/></mech>
         <mech model="fireball_ALM-7D">
+            <add-tag tag="unit_speed_high"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
-        <mech model="fireball_ALM-8D"/>
-        <mech model="fireball_ALM-9D"/>
-        <mech model="fireball_ALM-XF"/>
+        <mech model="fireball_ALM-8D"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fireball_ALM-9D"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="fireball_ALM-XF"><add-tag tag="unit_speed_high"/></mech>
         <!-- foxfire_FXR-4R dropped: malformed RT source (float TopSpeed + null mount ID) crashes regen -->
         <!-- freedom -->
         <mech model="freedom_FREE-1A4"/>
@@ -5815,8 +5864,8 @@
             <swap-inventory item="Ammo_AmmunitionBox_Sniper_Inferno" with="Ammo_AmmunitionBox_LBX_10_Cluster"/>
         </mech>
         <!-- jinggau_JN-G9B dropped: structural dep (armored cockpit/gyro/tactical life-support) or overweight -->
-        <mech model="jinggau_JN-G9CC"/>
-        <mech model="jinggau_JN-G9CCr"/>
+        <mech model="jinggau_JN-G9CC"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="jinggau_JN-G9CCr"><add-tag tag="unit_speed_high"/></mech>
         <!-- juggernaut -->
         <mech model="juggernaut_JG-JYN"/>
         <mech model="juggernaut_JG-R9T1"/>
@@ -5943,41 +5992,41 @@
             <remove-inventory item="Ammo_AmmunitionBox_Sniper_Inferno"/>
         </mech>
         <!-- mantis -->
-        <mech model="mantis_MTS-L"/>
-        <mech model="mantis_MTS-S"/>
-        <mech model="mantis_MTS-T"/>
-        <mech model="mantis_MTS-T2"/>
-        <mech model="mantis_MTS-T3"/>
-        <mech model="mantis_SA-MN"/>
+        <mech model="mantis_MTS-L"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mantis_MTS-S"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mantis_MTS-T"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mantis_MTS-T2"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mantis_MTS-T3"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mantis_SA-MN"><add-tag tag="unit_speed_high"/></mech>
         <!-- mercury -->
-        <mech model="mercury_MCY-100P"/>
-        <mech model="mercury_MCY-102"/>
-        <mech model="mercury_MCY-104"/>
-        <mech model="mercury_MCY-105"/>
-        <mech model="mercury_MCY-96"/>
-        <mech model="mercury_MCY-97"/>
-        <mech model="mercury_MCY-98"/>
-        <mech model="mercury_MCY-99"/>
+        <mech model="mercury_MCY-100P"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-102"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-104"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-105"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-96"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-97"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-98"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mercury_MCY-99"><add-tag tag="unit_speed_high"/></mech>
         <!-- mite -->
         <!-- mite_MTE-12C dropped: malformed RT source (null mount ID + null engine/structure) crashes regen -->
         <!-- mongoose_ii -->
-        <mech model="mongoose_ii_MON-266"/>
-        <mech model="mongoose_ii_MON-267"/>
-        <mech model="mongoose_ii_MON-268"/>
+        <mech model="mongoose_ii_MON-266"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_ii_MON-267"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="mongoose_ii_MON-268"><add-tag tag="unit_speed_high"/></mech>
         <!-- naginata -->
         <mech model="naginata_NG-C3A"/>
         <mech model="naginata_NG-C3Ar"/>
         <mech model="naginata_NG-C3B"/>
         <mech model="naginata_NG-C3C"/>
         <!-- osiris -->
-        <mech model="osiris_OSR-1P"/>
-        <mech model="osiris_OSR-1V"/>
-        <mech model="osiris_OSR-2V"/>
-        <mech model="osiris_OSR-3D"/>
-        <mech model="osiris_OSR-4C"/>
-        <mech model="osiris_OSR-4D"/>
+        <mech model="osiris_OSR-1P"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="osiris_OSR-1V"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="osiris_OSR-2V"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="osiris_OSR-3D"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="osiris_OSR-4C"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="osiris_OSR-4D"><add-tag tag="unit_speed_high"/></mech>
         <mech model="osiris_OSR-5D"/>
-        <mech model="osiris_OSR-SE"/>
+        <mech model="osiris_OSR-SE"><add-tag tag="unit_speed_high"/></mech>
         <!-- osteon -->
         <mech model="osteon_OTN-A"/>
         <mech model="osteon_OTN-B"/>
@@ -5993,39 +6042,48 @@
         <mech model="osteon_OTN-Prime"/>
         <!-- owens -->
         <mech model="owens_OW-1">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1A">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1Ar">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1B">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1C">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1D">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1E">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
         <mech model="owens_OW-1F">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
-        <mech model="owens_OW-1G"/>
+        <mech model="owens_OW-1G"><add-tag tag="unit_speed_high"/></mech>
         <mech model="owens_OW-1R">
+            <add-tag tag="unit_speed_high"/>
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="designate targets for bombardment with Arrow IV artillery attacks." with="designate targets for the rest of the lance to bombard."/>
         </mech>
@@ -6051,7 +6109,7 @@
         <mech model="raptor_RTX1-OR"/>
         <mech model="raptor_RTX1-OT"/>
         <!-- raven_ii -->
-        <mech model="raven_ii_RVN-5X"/>
+        <mech model="raven_ii_RVN-5X"><add-tag tag="unit_speed_high"/></mech>
         <!-- razorback -->
         <mech model="razorback_RZK-10S"/>
         <mech model="razorback_RZK-10T"/>
@@ -6086,11 +6144,11 @@
         <mech model="rifleman_RFL-7M"/>
         <mech model="rifleman_RFL-7N"/>
         <mech model="rifleman_RFL-7N2"/>
-        <mech model="rifleman_RFL-7X"/>
+        <mech model="rifleman_RFL-7X"><add-tag tag="unit_speed_high"/></mech>
         <mech model="rifleman_RFL-8D"/>
         <mech model="rifleman_RFL-8X"/>
         <mech model="rifleman_RFL-9T"/>
-        <mech model="rifleman_RFL-C2"/>
+        <mech model="rifleman_RFL-C2"><add-tag tag="unit_speed_high"/></mech>
         <mech model="rifleman_RFL-C3"/>
         <mech model="rifleman_RFL-DB"/>
         <mech model="rifleman_RFL-X3"/>
@@ -6100,7 +6158,7 @@
         <mech model="rifleman_ii_RFL-3N-2_LK2"/>
         <!-- salamander -->
         <mech model="salamander_PPR-5S"/>
-        <mech model="salamander_PPR-5T"/>
+        <mech model="salamander_PPR-5T"><add-tag tag="unit_speed_high"/></mech>
         <mech model="salamander_PPR-6S"/>
         <mech model="salamander_PPR-6T"/>
         <mech model="salamander_PPR-6U"/>
@@ -6138,14 +6196,14 @@
         <mech model="spector_SPR-4F"/>
         <mech model="spector_SPR-5F"/>
         <mech model="spector_SPR-5S"/>
-        <mech model="spector_SPR-6F"/>
-        <mech model="spector_SPR-7L"/>
-        <mech model="spector_SPR-8L"/>
-        <mech model="spector_SPR-ST"/>
+        <mech model="spector_SPR-6F"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spector_SPR-7L"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spector_SPR-8L"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="spector_SPR-ST"><add-tag tag="unit_speed_high"/></mech>
         <!-- stag -->
-        <mech model="stag_ST-14G"/>
+        <mech model="stag_ST-14G"><add-tag tag="unit_speed_high"/></mech>
         <!-- stag_ii -->
-        <mech model="stag_ii_ST-24G"/>
+        <mech model="stag_ii_ST-24G"><add-tag tag="unit_speed_high"/></mech>
         <!-- strider -->
         <mech model="strider_SR1-O"/>
         <mech model="strider_SR1-OA"/>
@@ -6162,7 +6220,7 @@
         <!-- templar_iii_TLR2-J dropped: structural dep (armored cockpit/gyro/tactical life-support) or overweight -->
         <mech model="templar_iii_TLR2-O"/>
         <mech model="templar_iii_TLR2-OA"/>
-        <mech model="templar_iii_TLR2-OB"/>
+        <mech model="templar_iii_TLR2-OB"><add-tag tag="unit_speed_high"/></mech>
         <mech model="templar_iii_TLR2-OC"/>
         <mech model="templar_iii_TLR2-OD"/>
         <mech model="templar_iii_TLR2-OT"/>
@@ -6191,15 +6249,15 @@
         <!-- uziel -->
         <mech model="uziel_UZL-2S"/>
         <mech model="uziel_UZL-2SJ"/>
-        <mech model="uziel_UZL-2SJII"/>
+        <mech model="uziel_UZL-2SJII"><add-tag tag="unit_speed_high"/></mech>
         <mech model="uziel_UZL-3S"/>
         <mech model="uziel_UZL-4L"/>
         <mech model="uziel_UZL-8S"/>
         <!-- valiant -->
         <mech model="valiant_V4-LNT-J3"/>
-        <mech model="valiant_V4-LNT-K7" maxArmor="true"/> <!-- 2026-10-01: Laser Insulators stripped, freed tonnage -> armor -->
-        <mech model="valiant_VAL-NT-JX"/>
-        <mech model="valiant_VLN-3T"/>
+        <mech model="valiant_V4-LNT-K7" maxArmor="true"><add-tag tag="unit_speed_high"/></mech> <!-- 2026-10-01: Laser Insulators stripped, freed tonnage -> armor -->
+        <mech model="valiant_VAL-NT-JX"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="valiant_VLN-3T"><add-tag tag="unit_speed_high"/></mech>
         <mech model="valiant_VLT-3E"/>
         <!-- vanquisher -->
         <mech model="vanquisher_VQR-2A"/>
@@ -6211,8 +6269,8 @@
         <mech model="von_rohrs_VON-4RH-5"/>
         <mech model="von_rohrs_VON-4RH-6"/>
         <!-- vulcan_ii -->
-        <mech model="vulcan_ii_VLC-N3"/>
-        <mech model="vulcan_ii_VLC-N4M"/>
+        <mech model="vulcan_ii_VLC-N3"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="vulcan_ii_VLC-N4M"><add-tag tag="unit_speed_high"/></mech>
         <!-- wight -->
         <mech model="wight_WGT-1LAW-SC"/>
         <mech model="wight_WGT-1LAW-SC3"/>
@@ -6220,31 +6278,32 @@
         <mech model="wight_WGT-2LAWC3"/>
         <mech model="wight_WGT-2SC"/>
         <mech model="wight_WGT-3SC"/>
-        <mech model="wight_WGT-4NC"/>
+        <mech model="wight_WGT-4NC"><add-tag tag="unit_speed_high"/></mech>
         <!-- zeus-x -->
         <mech model="zeus-x_ZEU-9WD"/>
         <mech model="zeus-x_ZEU-9WD_Stacy"/>
-        <mech model="zeus-x_ZEU-X"/>
-        <mech model="zeus-x_ZEU-X2"/>
-        <mech model="zeus-x_ZEU-X3"/>
-        <mech model="zeus-x_ZEU-X4"/>
+        <mech model="zeus-x_ZEU-X"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="zeus-x_ZEU-X2"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="zeus-x_ZEU-X3"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="zeus-x_ZEU-X4"><add-tag tag="unit_speed_high"/></mech>
         <!-- shadow_cat_ii -->
-        <mech model="shadow_cat_ii_SHCII-1"/>
+        <mech model="shadow_cat_ii_SHCII-1"><add-tag tag="unit_speed_high"/></mech>
         <!-- 2026-10-01: Laser Insulators stripped, freed tonnage -> armor; description no longer names them -->
         <mech model="shadow_cat_ii_SHCII-2" maxArmor="true">
+            <add-tag tag="unit_speed_high"/>
             <replace-details find=", both fitted with Laser Insulator Shields." with="."/>
         </mech>
-        <mech model="shadow_cat_ii_SHCII-3"/>
-        <mech model="shadow_cat_ii_SHCII-4"/>
+        <mech model="shadow_cat_ii_SHCII-3"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="shadow_cat_ii_SHCII-4"><add-tag tag="unit_speed_high"/></mech>
         <!-- shadow_cat_iii -->
         <mech model="shadow_cat_iii_SHCIII-A"/>
         <mech model="shadow_cat_iii_SHCIII-B"/>
-        <mech model="shadow_cat_iii_SHCIII-C"/>
+        <mech model="shadow_cat_iii_SHCIII-C"><add-tag tag="unit_speed_high"/></mech>
         <mech model="shadow_cat_iii_SHCIII-Prime"/>
         <!-- sidewinder -->
-        <mech model="sidewinder_SW-Prime"/>
+        <mech model="sidewinder_SW-Prime"><add-tag tag="unit_speed_high"/></mech>
         <!-- spider_iic -->
-        <mech model="spider_iic_SDR-IIC"/>
+        <mech model="spider_iic_SDR-IIC"><add-tag tag="unit_speed_high"/></mech>
         <!-- thunderbolt_iic -->
         <mech model="thunderbolt_iic_TDR-IIC-1"/>
         <mech model="thunderbolt_iic_TDR-IIC-2"/>
@@ -6254,7 +6313,7 @@
         <mech model="tiburon_TBR-2"/>
         <!-- trebuchet_iic -->
         <mech model="trebuchet_iic_TBT-IIC-1"/>
-        <mech model="trebuchet_iic_TBT-IIC-2"/>
+        <mech model="trebuchet_iic_TBT-IIC-2"><add-tag tag="unit_speed_high"/></mech>
         <mech model="trebuchet_iic_TBT-IIC-3"/>
         <mech model="trebuchet_iic_TBT-IIC-4"/>
     </copy>
@@ -6268,6 +6327,6 @@
         <mech model="phoenixhawk_PXH-4M" engineRating="270" engineType="XL"/>
 
         <!-- Phoenix Hawk IIC (Republic) -->
-        <mech model="phoenixhawk_iic_PXH-IIC-8" engineRating="400" engineType="XL" techBase="Clan"/>
+        <mech model="phoenixhawk_iic_PXH-IIC-8" engineRating="400" engineType="XL" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
     </copy>
 </rapid>

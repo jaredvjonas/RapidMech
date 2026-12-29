@@ -39,6 +39,8 @@ public class TaskList {
             @XmlElement(name = "recalc-cost", type = RecalcCost.class),
             @XmlElement(name = "recalc-armor", type = RecalcArmor.class),
             @XmlElement(name = "upgrade-artemis", type = UpgradeArtemis.class),
+            @XmlElement(name = "tag-by-armor", type = TagByArmor.class),
+            @XmlElement(name = "tag-by-range", type = TagByRange.class),
             @XmlElement(name = "replace-details", type = ReplaceDetails.class)
     })
     public List<TaskCmd> taskItems = new ArrayList<>();
