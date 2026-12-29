@@ -1978,14 +1978,16 @@
         </mech>
         <mech model="emperor_EMP-6A" engineRating="270" engineType="XL" apply="emperor"/>
         <mech model="emperor_EMP-6A-EC" engineRating="270" engineType="XL" techBase="Clan" apply="emperor">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM_Streak" with="Ammo_AmmunitionBox_STREAKSRM_Standard_Clan"/> <!-- CE Clan Streak weapon needs Clan streak ammo -->
         </mech>
         <mech model="emperor_EMP-EC" engineRating="270" engineType="XL" techBase="Clan" apply="emperor">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM_Streak" with="Ammo_AmmunitionBox_STREAKSRM_Standard_Clan"/> <!-- CE Clan Streak weapon needs Clan streak ammo -->
         </mech>
 
         <mech model="enfield_END-6J" engineRating="250" engineType="XL" endoSteel="true"/>
-        <mech model="enfield_END-6J-EC" engineRating="250" engineType="XL" endoSteel="true"/>
+        <mech model="enfield_END-6J-EC" engineRating="250" engineType="XL" endoSteel="true"><add-tag tag="unit_clan"/></mech>
         <mech model="enfield_END-6Q" engineRating="250" engineType="XL" endoSteel="true"/>
 
         <mech model="enforcer_ENF-4D" engineRating="200" engineType="standard" endoSteel="true"/>
@@ -2018,6 +2020,7 @@
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
         </mech>
         <mech model="excalibur_EXC-B2b-EC" engineRating="350" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_LRM_Artemis" with="Ammo_AmmunitionBox_LRM_Artemis_Clan"/> <!-- CE Clan LRM weapon w/ Artemis FCS; route to Clan Artemis ammo (carries the bonus) -->
         </mech>
         <mech model="excalibur_EXC-C1" engineRating="350" engineType="XL"/>
@@ -2041,7 +2044,7 @@
         <mech model="exterminator_EXT-4C" engineRating="390" engineType="XL"/>
         <mech model="exterminator_EXT-4D" engineRating="390" engineType="XL"/>
         <mech model="exterminator_EXT-4Db" engineRating="390" engineType="XL" endoSteel="true"/>
-        <mech model="exterminator_EXT-4Db-EC" engineRating="390" engineType="XL" endoSteel="true" techBase="Clan"/>
+        <mech model="exterminator_EXT-4Db-EC" engineRating="390" engineType="XL" endoSteel="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="exterminator_EXT-5E" engineRating="390" engineType="XL" endoSteel="true"/>
 
         <mech model="exterminator_iic_EXT-IIC" engineRating="390" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
@@ -2108,6 +2111,7 @@
         -->
 
         <mech model="fox_CS-1" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_LRM" with="Ammo_AmmunitionBox_LRM_Standard_Clan"/> <!-- CE Clan LRM weapon (mech also has an IS Streak weapon - leave its streak box alone) -->
         </mech>
         <mech model="fox_CS-2" engineRating="300" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
@@ -2476,12 +2480,13 @@
         <mech model="horned_owl_HOW-3" engineRating="210" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
 
         <mech model="howler_HWR-1" engineRating="140" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan">
+            <add-tag tag="unit_clan"/>
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
             <add-hardpoint location="RightArm" weaponMounts="Energy"/>
             <add-hardpoint location="CenterTorso" weaponMounts="Energy"/>
         </mech>
-        <mech model="howler_HWR-4" engineRating="140" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
-        <mech model="howler_HWR-5" engineRating="140" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
+        <mech model="howler_HWR-4" engineRating="140" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
+        <mech model="howler_HWR-5" engineRating="140" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
 
         <!-- Hoplite (ClanInvasion only - HOP-5C in DarkAge) - disabled
         <mech model="hoplite_HOP-4A" engineRating="220" engineType="standard"/>
@@ -2521,7 +2526,7 @@
             <move-fixedEquipment item="Unique_Weapon_Gauss_Prototype" with="Unique_Weapon_Gauss_Prototype" itemType="Weapon"/>
         </mech>
         <mech model="hunchback_HBK-4Gb" engineRating="200" engineType="standard"/>
-        <mech model="hunchback_HBK-4G-EC" engineRating="200" engineType="standard"/>
+        <mech model="hunchback_HBK-4G-EC" engineRating="200" engineType="standard"><add-tag tag="unit_clan"/></mech>
         <mech model="hunchback_HBK-4GK" engineRating="200" engineType="standard"/>
         <mech model="hunchback_HBK-4GR" engineRating="200" engineType="standard"/>
         <mech model="hunchback_HBK-4GW" engineRating="200" engineType="standard"/>
@@ -2938,7 +2943,7 @@
 
         <!-- Maelstrom (ClanInvasion only - later variants moved to CivilWar/Republic) -->
         <mech model="maelstrom_MTR-5K" engineRating="375" engineType="standard"/>
-        <mech model="maelstrom_MTR-RDBK" engineRating="375" engineType="standard" apply="maelstrom-missiles"/>
+        <mech model="maelstrom_MTR-RDBK" engineRating="375" engineType="standard" apply="maelstrom-missiles"><add-tag tag="unit_clan"/></mech>
 
         <mech model="marauder_ii_MAD-2K" engineRating="300" engineType="light"/>
         <mech model="marauder_ii_MAD-4A" engineRating="300" engineType="light" apply="marauder_ii-missiles"/>
@@ -2957,7 +2962,7 @@
 
         <mech model="marauder_MAD-1R" engineRating="300" engineType="standard"/>
         <mech model="marauder_MAD-2R" engineRating="300" engineType="standard"/>
-        <mech model="marauder_MAD-2R-CE" engineRating="300" engineType="standard" ferroFibrous="true" techBase="Clan"/>
+        <mech model="marauder_MAD-2R-CE" engineRating="300" engineType="standard" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="marauder_MAD-3D" engineRating="300" engineType="standard"/>
         <mech model="marauder_MAD-3DR" engineRating="300" engineType="standard"/>
         <mech model="marauder_MAD-3G" engineRating="300" engineType="standard"/>
@@ -2978,7 +2983,7 @@
         <mech model="marauder_MAD-5M" engineRating="300" engineType="standard"/>
         <mech model="marauder_MAD-5R2" engineRating="300" engineType="standard"/>
         <mech model="marauder_MAD-5S" engineRating="300" engineType="standard"/>
-        <mech model="marauder_MAD-C" engineRating="300" engineType="standard" techBase="Clan"/>
+        <mech model="marauder_MAD-C" engineRating="300" engineType="standard" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="marauder_MAD-NAIS-WC" engineRating="300" engineType="XL" endoSteel="true"/>
 
         <hardpoints id="mauler">
@@ -3074,7 +3079,7 @@
         <mech model="night_gyr_NTG-Prime" engineRating="300" engineType="XL" endoSteel="true" techBase="Clan" apply="night_gyr-extra"/>
 
         <mech model="nighthawk_NTK-2Q" engineRating="210" engineType="XL"/>
-        <mech model="nighthawk_NTK-2Q-EC" engineRating="210" engineType="XL" techBase="Clan"/>
+        <mech model="nighthawk_NTK-2Q-EC" engineRating="210" engineType="XL" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="nighthawk_NTK-2S" engineRating="210" engineType="XL"/>
 
         <mech model="nightstar_NSR-7J" engineRating="285" engineType="standard" apply="nightstar-missiles"/>
@@ -3161,6 +3166,7 @@
         <mech model="orion_ON1-H" engineRating="285" engineType="standard"/>
         <mech model="orion_ON1-K" engineRating="300" engineType="standard"/>
         <mech model="orion_ON1-K-CE" engineRating="300" engineType="standard" techBase="Clan">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM" with="Ammo_AmmunitionBox_SRM_Standard_Clan"/> <!-- CE Clan SRM weapon -->
             <swap-inventory item="Ammo_AmmunitionBox_LRM" with="Ammo_AmmunitionBox_LRM_Standard_Clan"/> <!-- CE Clan LRM weapon -->
         </mech>
@@ -3286,7 +3292,7 @@
 
         <mech model="pillager_PLG-1N" engineRating="300" engineType="standard" apply="pillager-missiles"/>
         <mech model="pillager_PLG-3Z" engineRating="300" engineType="XL" apply="pillager-missiles"/>
-        <mech model="pillager_PLG-3Z-EC" engineRating="300" engineType="XL" techBase="Clan" apply="pillager-missiles"/>
+        <mech model="pillager_PLG-3Z-EC" engineRating="300" engineType="XL" techBase="Clan" apply="pillager-missiles"><add-tag tag="unit_clan"/></mech>
 
         <hardpoints id="pouncer">
             <add-hardpoint location="LeftArm" weaponMounts="Energy,Missile"/>
@@ -3318,8 +3324,8 @@
         <mech model="predator_ii_PCA2-1" engineRating="325" engineType="XL" endoSteel="true"/>
         <mech model="predator_ii_PCA2-2" engineRating="325" engineType="XL" endoSteel="true"/>
 
-        <mech model="pulverizer_PUL-2V" engineRating="360" engineType="standard" endoSteel="true" ferroFibrous="true"/>
-        <mech model="pulverizer_PUL-3R" engineRating="360" engineType="standard" endoSteel="true" ferroFibrous="true"/>
+        <mech model="pulverizer_PUL-2V" engineRating="360" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_clan"/></mech>
+        <mech model="pulverizer_PUL-3R" engineRating="360" engineType="standard" endoSteel="true" ferroFibrous="true"><add-tag tag="unit_clan"/></mech>
         <mech model="pulverizer_PUL-C" engineRating="360" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
 
         <!-- Quickdraw (ClanInvasion only - later variants moved to CivilWar/Jihad/Republic/DarkAge) -->
@@ -3408,6 +3414,7 @@
         <mech model="sentinel_STN-3L" engineRating="240" engineType="standard"/>
         <mech model="sentinel_STN-3Lb" engineRating="240" engineType="XL" endoSteel="true" ferroFibrous="true"/>
         <mech model="sentinel_STN-3L-EC" engineRating="240" engineType="standard">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM_Streak" with="Ammo_AmmunitionBox_STREAKSRM_Standard_Clan"/> <!-- CE Clan Streak weapon needs Clan streak ammo -->
         </mech>
         <mech model="sentinel_STN-3M" engineRating="240" engineType="standard"/>
@@ -3456,6 +3463,7 @@
         <mech model="shadowhawk_SHD-2H" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2Hb" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2Hb-EC" engineRating="275" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadowhawk-missiles">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM_Streak" with="Ammo_AmmunitionBox_STREAKSRM_Standard_Clan"/> <!-- CE Clan Streak weapon needs Clan streak ammo -->
         </mech>
         <mech model="shadowhawk_SHD-2HR" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
@@ -3470,7 +3478,7 @@
         <mech model="shadowhawk_SHD-5S" engineRating="330" engineType="XL" apply="shadowhawk-missiles-2"/>
         <mech model="shadowhawk_SHD-5S2" engineRating="330" engineType="XL" apply="shadowhawk-missiles-2"/>
         <mech model="shadowhawk_SHD-5SF" engineRating="275" engineType="standard" apply="shadowhawk-missiles-2"/>
-        <mech model="shadowhawk_SHD-C" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
+        <mech model="shadowhawk_SHD-C" engineRating="275" engineType="standard" apply="shadowhawk-missiles"><add-tag tag="unit_clan"/></mech>
 
         <hardpoints id="shadow-hawk-IIC">
             <add-hardpoint location="LeftArm" weaponMounts="Energy, AntiPersonnel"/>
@@ -3518,6 +3526,7 @@
 
         <mech model="starslayer_STY-2C" engineRating="250" engineType="standard" ferroFibrous="true"/>
         <mech model="starslayer_STY-2C-EC" engineRating="250" engineType="standard" ferroFibrous="true">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM_Streak" with="Ammo_AmmunitionBox_STREAKSRM_Standard_Clan"/> <!-- CE Clan Streak weapon needs Clan streak ammo -->
         </mech>
         <mech model="starslayer_STY-3C" engineRating="250" engineType="standard" endoSteel="true" ferroFibrous="true"/>
@@ -3632,7 +3641,7 @@
         </mech>
 
         <mech model="striker_STC-2C" engineRating="320" engineType="standard"/>
-        <mech model="striker_STC-2C-CE" engineRating="320" engineType="standard" techBase="Clan"/>
+        <mech model="striker_STC-2C-CE" engineRating="320" engineType="standard" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="striker_STC-2D" engineRating="320" engineType="standard"/>
         <mech model="striker_STC-2S" engineRating="320" engineType="standard"/>
 
@@ -3761,7 +3770,7 @@
         <mech model="talon_TLN-5V" engineRating="280" engineType="XL"/>
         <mech model="talon_TLN-5VNO" engineRating="210" engineType="standard"/>
         <mech model="talon_TLN-5W" engineRating="280" engineType="XL"/>
-        <mech model="talon_TLN-5W-EC" engineRating="280" engineType="XL"/>
+        <mech model="talon_TLN-5W-EC" engineRating="280" engineType="XL"><add-tag tag="unit_clan"/></mech>
 
         <mech model="talos_TLS-1B" engineRating="200" engineType="standard">
             <add-hardpoint location="LeftArm" weaponMounts="Energy"/>
@@ -3796,13 +3805,13 @@
         <mech model="thorn_THE-N" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-N1" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-Nb" engineRating="120" engineType="standard" endoSteel="true"/>
-        <mech model="thorn_THE-N-EC" engineRating="120" engineType="standard" endoSteel="true" techBase="Clan" tasks="clan-early"/>
+        <mech model="thorn_THE-N-EC" engineRating="120" engineType="standard" endoSteel="true" techBase="Clan" tasks="clan-early"><add-tag tag="unit_clan"/></mech>
         <mech model="thorn_THE-S" engineRating="120" engineType="standard" endoSteel="true"/>
         <mech model="thorn_THE-T" engineRating="120" engineType="standard" endoSteel="true"/>
 
         <mech model="thug_THG-10E" engineRating="320" engineType="standard"/>
         <mech model="thug_THG-11E" engineRating="320" engineType="standard"/>
-        <mech model="thug_THG-11E2" engineRating="320" engineType="standard"/>
+        <mech model="thug_THG-11E2" engineRating="320" engineType="standard"><add-tag tag="unit_clan"/></mech>
         <mech model="thug_THG-11Eb" engineRating="320" engineType="standard"/>
 
         <hardpoints id="thunderbolt">
@@ -3834,7 +3843,7 @@
         <mech model="thunderbolt_TDR-9SE" engineRating="260" engineType="standard" apply="thunderbolt"/>
         <mech model="thunderbolt_TDR-9W" engineRating="260" engineType="standard" ferroFibrous="true" apply="thunderbolt"/>
         <mech model="thunderbolt_TDR-9WDR" engineRating="260" engineType="standard" ferroFibrous="true" techBase="Clan" apply="thunderbolt"/>
-        <mech model="thunderbolt_TDR-C" engineRating="260" engineType="standard" apply="thunderbolt"/>
+        <mech model="thunderbolt_TDR-C" engineRating="260" engineType="standard" apply="thunderbolt"><add-tag tag="unit_clan"/></mech>
         <mech model="thunderbolt_TDR-C2" engineRating="260" engineType="standard" techBase="Clan" apply="thunderbolt"/>
         <mech model="thunderbolt_TDR-F4V" engineRating="195" engineType="standard" apply="thunderbolt"/>
         <mech model="thunderbolt_TDR-F4W" engineRating="195" engineType="standard" apply="thunderbolt"/>
@@ -4070,6 +4079,7 @@
         <mech model="victor_VTR-9B(C)" engineRating="320" engineType="standard" techBase="Clan" apply="victor"><add-tag tag="unit_clan"/></mech>
         <mech model="victor_VTR-9B" engineRating="320" engineType="standard" apply="victor"/>
         <mech model="victor_VTR-9B-CE" engineRating="320" engineType="standard" techBase="Clan" apply="victor">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM" with="Ammo_AmmunitionBox_SRM_Standard_Clan"/> <!-- CE Clan SRM weapon -->
         </mech>
         <mech model="victor_VTR-9BR" engineRating="320" engineType="standard" apply="victor"/>
@@ -4169,8 +4179,8 @@
         <mech model="warhammer_WHM-7M" engineRating="280" engineType="standard"/>
         <mech model="warhammer_WHM-7M-DC" engineRating="280" engineType="standard"/>
         <mech model="warhammer_WHM-7S" engineRating="280" engineType="standard"/>
-        <mech model="warhammer_WHM-C" engineRating="280" engineType="standard"/>
-        <mech model="warhammer_WHM-C2" engineRating="280" engineType="standard"/>
+        <mech model="warhammer_WHM-C" engineRating="280" engineType="standard"><add-tag tag="unit_clan"/></mech>
+        <mech model="warhammer_WHM-C2" engineRating="280" engineType="standard"><add-tag tag="unit_clan"/></mech>
         <mech model="warhammer_WHM-C3" engineRating="280" engineType="XL" endoSteel="true" techBase="Clan"/>
         <mech model="warhammer_WHM-TD" engineRating="280" engineType="standard"/>
 
@@ -4247,6 +4257,7 @@
         <mech model="wolverine_WVR-6MR" engineRating="275" engineType="XL" apply="wolverine"/>
         <mech model="wolverine_WVR-6R" engineRating="275" engineType="XL" apply="wolverine"/>
         <mech model="wolverine_WVR-6R-CE" engineRating="275" engineType="XL" techBase="Clan" apply="wolverine">
+            <add-tag tag="unit_clan"/>
             <swap-inventory item="Ammo_AmmunitionBox_SRM" with="Ammo_AmmunitionBox_SRM_Standard_Clan"/> <!-- CE Clan SRM weapon -->
         </mech>
         <mech model="wolverine_WVR-6RR" engineRating="275" engineType="XL" apply="wolverine"/>
@@ -4387,7 +4398,7 @@
         <mech model="phoenixhawk_PXH-1c" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1C_C" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1D" engineRating="270" engineType="standard"/>
-        <mech model="phoenixhawk_PXH-1-EC" engineRating="270" engineType="standard" techBase="Clan"/>
+        <mech model="phoenixhawk_PXH-1-EC" engineRating="270" engineType="standard" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="phoenixhawk_PXH-1GD" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1GS" engineRating="270" engineType="standard"/>
         <mech model="phoenixhawk_PXH-1K" engineRating="270" engineType="standard"/>
@@ -5039,7 +5050,7 @@
 
         <!-- Albatross (DarkAge) -->
         <mech model="albatross_ALB-6U" engineRating="380" engineType="XL"/>
-        <mech model="albatross_ALB-C" engineRating="380" engineType="XL"/>
+        <mech model="albatross_ALB-C" engineRating="380" engineType="XL"><add-tag tag="unit_clan"/></mech>
 
         <!-- Gunsmith -->
         <mech model="gunsmith_CH11-NG" engineRating="250" engineType="XL"/>
@@ -5783,9 +5794,9 @@
         <mech model="jackrabbit_JKR-9W"/>
         <!-- jinggau -->
         <mech model="jinggau_JN-G7L"/>
-        <mech model="jinggau_JN-G7Lr"/>
+        <mech model="jinggau_JN-G7Lr"><add-tag tag="unit_clan"/></mech>
         <mech model="jinggau_JN-G8A"/>
-        <mech model="jinggau_JN-G8Ar"/>
+        <mech model="jinggau_JN-G8Ar"><add-tag tag="unit_clan"/></mech>
         <mech model="jinggau_JN-G8BX_Rush">
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
             <replace-details find="replaced with an experimental Sniper Cannon and four Medium X-Pulse Lasers." with="replaced with an experimental LB 10-X Autocannon and four Medium X-Pulse Lasers."/>
