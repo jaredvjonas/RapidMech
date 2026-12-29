@@ -1374,7 +1374,7 @@
         <mech model="atlas_AS7-8K" engineRating="300" engineType="standard" endoSteel="true" apply="atlas"/>
         <mech model="atlas_AS7-C" engineRating="300" engineType="XL" apply="atlas"/>
         <mech model="atlas_AS7-CM" engineRating="310" engineType="XL" apply="atlas"/>
-        <mech model="atlas_AS7-D(C)" engineRating="300" engineType="standard" apply="atlas"/>
+        <mech model="atlas_AS7-D(C)" engineRating="300" engineType="standard" apply="atlas"><add-tag tag="unit_clan"/></mech>
         <mech model="atlas_AS7-K" engineRating="300" engineType="XL" apply="atlas"/>
         <mech model="atlas_AS7-K-DC" engineRating="300" engineType="XL" apply="atlas"/>
         <mech model="atlas_AS7-KH" engineRating="300" engineType="standard" techBase="Clan" apply="atlas"/>
@@ -4067,7 +4067,7 @@
 
         <mech model="victor_VTR-9A" engineRating="320" engineType="standard" apply="victor"/>
         <mech model="victor_VTR-9A1" engineRating="320" engineType="standard" apply="victor"/>
-        <mech model="victor_VTR-9B(C)" engineRating="320" engineType="standard" techBase="Clan" apply="victor"/>
+        <mech model="victor_VTR-9B(C)" engineRating="320" engineType="standard" techBase="Clan" apply="victor"><add-tag tag="unit_clan"/></mech>
         <mech model="victor_VTR-9B" engineRating="320" engineType="standard" apply="victor"/>
         <mech model="victor_VTR-9B-CE" engineRating="320" engineType="standard" techBase="Clan" apply="victor">
             <swap-inventory item="Ammo_AmmunitionBox_SRM" with="Ammo_AmmunitionBox_SRM_Standard_Clan"/> <!-- CE Clan SRM weapon -->
@@ -4224,7 +4224,7 @@
         <mech model="wolfhound_WLF-3-WDR" engineRating="210" engineType="XL" ferroFibrous="true" techBase="Clan"/>
         <mech model="wolfhound_WLF-7S" engineRating="210" engineType="standard"/>
 
-        <mech model="wolfhound_iic_WLF-IIC-3" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
+        <mech model="wolfhound_iic_WLF-IIC-3" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="wolfhound_iic_WLF-IIC-3A" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
 
         <hardpoints id="wolverine">
@@ -5832,7 +5832,7 @@
             <replace-details find="a Forward-1 TAG allowing the Komodo to designate a target for an Arrow IV artillery strike." with="a Forward-1 TAG allowing the Komodo to designate a target for the rest of its lance."/>
         </mech>
         <!-- komodo_iic -->
-        <mech model="komodo_iic_KIM-IIC"/>
+        <mech model="komodo_iic_KIM-IIC"><add-tag tag="unit_clan"/></mech>
         <!-- kyudo -->
         <mech model="kyudo_KY2-D-01"/>
         <mech model="kyudo_KY2-D-02"/>

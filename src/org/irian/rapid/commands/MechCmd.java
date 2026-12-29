@@ -57,6 +57,7 @@ public class MechCmd {
             @XmlElement(name="move-inventory", type = MoveItem.class),
             @XmlElement(name="move-fixedEquipment", type = MoveFixedEquipment.class),
             @XmlElement(name="set-icon", type = SetIcon.class),
+            @XmlElement(name="add-tag", type = AddTag.class),
             @XmlElement(name="replace-details", type = ReplaceDetails.class)
     })
     public List<TaskCmd> taskList = new ArrayList<>();
