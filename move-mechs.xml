@@ -5694,11 +5694,12 @@
         <!-- gun_GN-2OC dropped: structural dep (armored cockpit/gyro/tactical life-support) or overweight -->
         <!-- gun_GN-2OD dropped: structural dep (armored cockpit/gyro/tactical life-support) or overweight -->
         <!-- gun_GN-2OR dropped: structural dep (armored cockpit/gyro/tactical life-support) or overweight -->
-        <!-- gurkha -->
+        <!-- gurkha - disabled 2026-12-30, dropped from the import
         <mech model="gurkha_GUR-2G"/>
         <mech model="gurkha_GUR-4G"/>
         <mech model="gurkha_GUR-6G"/>
         <mech model="gurkha_GUR-8G"/>
+        -->
         <!-- helepolis -->
         <mech model="helepolis_HEP-0H">
             <!-- TKT-019: the text still described the artillery this mech no longer carries. -->
