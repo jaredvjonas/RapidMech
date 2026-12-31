@@ -410,6 +410,9 @@ public class RapidFile {
         else if (task instanceof RemoveQuirk) {
             removeQuirk((RemoveQuirk) task, mech.chasisDef);
         }
+        else if (task instanceof RemoveDeadDetails) {
+            removeDeadDetails(mech);
+        }
         else if (task instanceof SwapHardpoint) {
             swapHardpoint((SwapHardpoint) task, mech.chasisDef);
         }
@@ -896,6 +899,22 @@ public class RapidFile {
 
     private void removeQuirk(RemoveQuirk task, ChasisDef def) {
         def.FixedEquipment.removeIf(item -> item.ComponentDefID.startsWith("Quirk_"));
+    }
+
+    private static final Pattern DeadDetails = Pattern.compile(
+        "\\s*(?:<b>)?<color=#[0-9a-fA-F]{6}>(?:Quirk|Drop Cost Multiplier|Arm Actuator Limits?): [^<]*</color>(?:</b>)?");
+
+    private void removeDeadDetails(Mech mech) {
+        if (mech.mechDef != null && mech.mechDef.Description != null && mech.mechDef.Description.Details != null) {
+            mech.mechDef.Description.Details = DeadDetails.matcher(mech.mechDef.Description.Details).replaceAll("");
+        }
+        if (mech.chasisDef != null && mech.chasisDef.Description != null && mech.chasisDef.Description.Details != null) {
+            mech.chasisDef.Description.Details = DeadDetails.matcher(mech.chasisDef.Description.Details).replaceAll("");
+        }
+        // a few chassis carry the same lines in their second text
+        if (mech.chasisDef != null && mech.chasisDef.YangsThoughts != null) {
+            mech.chasisDef.YangsThoughts = DeadDetails.matcher(mech.chasisDef.YangsThoughts).replaceAll("");
+        }
     }
 
     private void swapItem(SwapItem task, MechDef def) {

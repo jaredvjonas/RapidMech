@@ -34,6 +34,7 @@ public class TaskList {
             @XmlElement(name = "remove-gyro", type = RemoveGyro.class),
             @XmlElement(name = "remove-endosteel", type = RemoveEndoSteel.class),
             @XmlElement(name = "remove-quirk", type = RemoveQuirk.class),
+            @XmlElement(name = "remove-dead-details", type = RemoveDeadDetails.class),
             @XmlElement(name = "recalc-tonnage", type = RecalcTonnage.class),
             @XmlElement(name = "recalc-movement", type = RecalcMovement.class),
             @XmlElement(name = "recalc-cost", type = RecalcCost.class),

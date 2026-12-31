@@ -222,6 +222,9 @@
         <remove-fixedEquipment item="Linked_HandHeld_Melee_ChiKatana"/>
 
         <remove-quirk/>
+        <!-- TKT-174: RT ends every description with Quirk, Drop Cost Multiplier and Arm Actuator lines; nothing
+             here uses them. IrTechCore shows the tech level instead. In mech-standard too, for the mechdef text. -->
+        <remove-dead-details/>
         <remove-engine/>
         <remove-gyro/>
         <remove-endosteel/>
@@ -231,6 +234,7 @@
     </task-list>
 
     <task-list id="mech-standard">
+        <remove-dead-details/>
         <swap-inventory item="Gear_Cockpit_CommSuite" with="Gear_Cockpit_StarCorps_Improved"/>
         <swap-inventory item="Gear_Cockpit_Rangefinder_PlusPlus" with="Gear_Cockpit_Majesty_M_M_180KL"/>
         <swap-inventory item="Gear_ECM_Guardian" with="Gear_Guardian_ECM"/> <!-- Vanilla Plus -->
