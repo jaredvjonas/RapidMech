@@ -3501,7 +3501,7 @@
         <mech model="shadowhawk_SHD-1R" engineRating="245" engineType="standard"/>
         <mech model="shadowhawk_SHD-2D" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2D2" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
-        <mech model="shadowhawk_SHD-2GD" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
+        <mech model="shadowhawk_SHD-2GD" engineRating="275" engineType="standard" apply="shadowhawk-missiles"><remove-inventory item="Special_AddOn_IFFJammer_Mk2"/></mech> <!-- one cockpit sensor per mech (TKT-186) -->
         <mech model="shadowhawk_SHD-2H" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2Hb" engineRating="275" engineType="standard" apply="shadowhawk-missiles"/>
         <mech model="shadowhawk_SHD-2Hb-EC" engineRating="275" engineType="standard" endoSteel="true" ferroFibrous="true" techBase="Clan" apply="shadowhawk-missiles">
@@ -4278,7 +4278,7 @@
         </mech>
         <mech model="wolfhound_WLF-2" engineRating="210" engineType="standard"/>
         <mech model="wolfhound_WLF-3-WDR" engineRating="210" engineType="XL" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_speed_high"/></mech>
-        <mech model="wolfhound_WLF-7S" engineRating="210" engineType="standard"/>
+        <mech model="wolfhound_WLF-7S" engineRating="210" engineType="standard"><remove-inventory item="Special_AddOn_IFFJammer_Mk3"/></mech> <!-- one cockpit sensor per mech (TKT-186) -->
 
         <mech model="wolfhound_iic_WLF-IIC-3" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"><add-tag tag="unit_clan"/></mech>
         <mech model="wolfhound_iic_WLF-IIC-3A" engineRating="210" engineType="XL" endoSteel="true" ferroFibrous="true" techBase="Clan"/>
@@ -4879,7 +4879,7 @@
         <!-- Men Shen (Jihad) -->
         <mech model="men_shen_MS1-OE" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
         <mech model="men_shen_MS1-OF" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
-        <mech model="men_shen_MS1-OU" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/></mech>
+        <mech model="men_shen_MS1-OU" engineRating="330" engineType="XL" endoSteel="true" apply="men_shen-extra"><add-tag tag="unit_speed_high"/><remove-inventory item="Special_AddOn_ThermalVision_Mk1"/></mech> <!-- one optics part per mech (TKT-186) -->
 
         <!-- Mad Cat III (Jihad) -->
         <hardpoints id="mad_cat_iii">
