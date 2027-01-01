@@ -2469,7 +2469,7 @@
         <mech model="hermes_ii_HER-2S" engineRating="240" engineType="standard"/>
         <mech model="hermes_ii_HER-2SR" engineRating="240" engineType="standard"/>
         <mech model="hermes_ii_HER-4KR" engineRating="240" engineType="standard"/>
-        <mech model="hermes_ii_HER-5ME" engineRating="240" engineType="standard" endoSteel="true"/>
+        <mech model="hermes_ii_HER-5ME" engineRating="240" engineType="standard" endoSteel="true"><remove-inventory item="Special_AddOn_AdvancedOptics_Mk2"/></mech> <!-- one optics part per mech (TKT-187) -->
         <mech model="hermes_ii_HER-5S" engineRating="240" engineType="standard" endoSteel="true"/>
 
         <hardpoints id="highlander">
